@@ -1,0 +1,2437 @@
+<!--form id="logout-form" action="http://minhaimobiliaria.app.br/logout" method="POST">
+            <input type="hidden" name="_token" value="xP6F7Kz7a7exEVRbrebLZOYpaHsPAlv2KdTb6i1j" autocomplete="off">            <button type="submit" class="btn btn-link nav-link">Sair</button>
+        </form-->
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="xP6F7Kz7a7exEVRbrebLZOYpaHsPAlv2KdTb6i1j">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Imobiliária - Minha Imobiliária de sucesso!</title>
+    <link href="imovel2_files/bootstrap.min_2RYS.css" rel="stylesheet">
+    <link rel="stylesheet" href="imovel2_files/bootstrap-icons_2RYS.css">
+    <link href="imovel2_files/css2_2RYS.css" rel="stylesheet">
+    <style>
+      body, html, div, label, form, input, textarea, select, h1, h2, h3, h4, h5, h6, span, b, i, small, em, ul, li, a, p {
+
+  font-family: "Roboto", "Helvetica Neue", "Inter", "Arial", "Open Sans", "Segoe UI", sans-serif;
+}
+
+html, body {
+  color: #484848;
+}
+.fw-semibold {
+  font-weight: 500 !important;
+}
+.h1, .h2, .h3, .h4, .h5, .h6,
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: #484848;
+  }
+  p {
+  margin-bottom: 1rem;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fff;
+}
+.hero .lead {
+  font-size: 1.5rem;
+  font-weight: normal;
+  line-height: 1.4;
+  color: #fff
+}
+a {
+  color: #8d014c;
+  text-decoration: underline;
+}
+a:hover {
+  color: #640034;
+}
+.nav {
+  --bs-nav-link-padding-x: 1rem;
+  --bs-nav-link-padding-y: 0.5rem;
+  --bs-nav-link-font-weight: ;
+  --bs-nav-link-color: #8d014c;
+  --bs-nav-link-hover-color: #8d014c;
+  --bs-nav-link-disabled-color: var(--bs-secondary-color);
+  list-style: none;
+}
+.btn-success {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #8d014c;
+  --bs-btn-border-color: #8d014c;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #640034;
+  --bs-btn-hover-border-color: #640034;
+  --bs-btn-focus-shadow-rgb: 60,153,110;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #640034;
+  --bs-btn-active-border-color: #640034;
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #640034;
+  --bs-btn-disabled-border-color: #640034;
+}
+.btn-outline-success {
+  --bs-btn-color: #8d014c;
+  --bs-btn-border-color: #8d014c;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #640034;
+  --bs-btn-hover-border-color: #640034;
+  --bs-btn-focus-shadow-rgb: 25,135,84;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #640034;
+  --bs-btn-active-border-color: #640034;
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: #640034;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #640034;
+  --bs-gradient: none;
+}
+
+.active > .page-link, .page-link.active {
+  z-index: 3;
+  color: #fff;
+  background-color: #8d014c;
+  border-color: #8d014c;
+}
+.page-link {
+  color: #8d014c;
+}
+.page-link:hover {
+  color: #640034;
+}
+.text-success {
+  --bs-text-opacity: 1;
+  color: #8d014c !important;
+}
+.active > .page-link, .page-link.active :hover {
+  color: #fff !important;
+}
+
+        /* Navbar transparente inicial */
+#mainNavbar {
+  transition: background-color 0.3s ease;
+  background-color: transparent;
+}
+.bg-dark, #searchForm {
+  --bs-bg-opacity: 1;
+  background-color: #1a1a1a !important;
+}
+/* Quando rolar a página */
+#mainNavbar.scrolled {
+  background-color:#fff !important;
+}
+
+.hero.section-hero {
+    display: flex;
+  align-items: center;
+  position:relative;
+}
+.section-hero.hero .container {
+  margin-top: 100px;
+  z-index: 999;
+}
+.section-hero.hero::before {
+  content: "";
+  display: block;
+  width: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.8);
+  background: -moz-linear-gradient(top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(0,0,0,0.8)), color-stop(100%, rgba(0,0,0,0)));
+  background: -webkit-linear-gradient(top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  background: -o-linear-gradient(top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  background: -ms-linear-gradient(top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#6e7191', endColorstr='#6e7191', GradientType=0 );
+  z-index: 3;
+}
+.header-white.site-header a {
+  transition: color .15s ease-in-out;
+}
+.iconmenu.mobile-menu {
+  margin-left: 30px;
+}
+.iconmenu-menu--inner {
+  display: flex;
+  align-items: center;
+}
+a.nav-link.nav-item--entrar {
+  background: #198754;
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 17px;
+}
+.navbar-nav.line-nav li a {
+  color: #3d3d3d;
+}
+.iconmenu i {
+  color: #3d3d3d;
+}
+.nav-link.user-cicle i {
+  font-size: 35px;
+  display: block;
+  width: auto;
+  line-height: 35px;
+  color: #8d014c;
+}
+.navbar .bi.bi-filter-right {
+  margin-right: -5px;
+}
+.iconmenu i {
+  font-size: 50px;
+  margin-left: 20px;
+  display: block;
+  line-height: 50px;
+}
+@media (min-width: 576px) {
+  .navbar-expand-sm .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto;
+  }
+}
+.nav-item.item-vendas span {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+.item-vendas {
+  text-align: left;
+  margin-left: 20px;
+}
+
+.btn-outline-warning {
+  --bs-btn-color: #8a733d;
+  --bs-btn-border-color: #8a733d;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #8a733d;
+  --bs-btn-hover-border-color: #8a733d;
+  --bs-btn-focus-shadow-rgb: 255,193,7;
+  --bs-btn-active-color: #000;
+  --bs-btn-active-bg: #8a733d;
+  --bs-btn-active-border-color: #8a733d;
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: #8a733d;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #8a733d;
+  --bs-gradient: none;
+}
+.h-rem-6 {
+  /*height:6rem;*/
+}
+nav.bg-dark {
+  --bs-bg-opacity: 1;
+  background-color: #fff !important;
+  box-shadow: 0px 2px 10px 0px rgba(0, 0, 0, 0.1);
+}
+.hero {
+  background-size: cover;
+  background-position: center top;
+  min-height: calc(100vh - 4rem);
+}
+.hero {
+  background-color: #aeaeaf;
+  transition-delay: 2s, 4ms;
+}
+
+form .form-select, form .form-control {
+	padding: 0.8rem 1rem;
+}
+#formCodigo {
+  display: none;
+}
+
+.shadow-sm {
+  box-shadow: -1px -1px 15px -1px rgba(0,0,0,0.24) !important;
+}
+
+.pr-60 {
+  padding-right: 60px;
+}
+
+.pl-60 {
+  padding-left: 60px;
+}
+
+.pr-30 {
+  padding-right: 30px;
+}
+
+.pl-30 {
+  padding-left: 30px;
+}
+
+.container.mxw-1500 {
+  max-width: 1500px;
+}
+
+.card-with-buttons.border.h-100.rounded:hover {
+  border-color: #198754 !important;
+}
+.card-with-buttons.border.h-100.rounded {
+  overflow: hidden;
+  background-color: #f9f9f9;
+}
+
+.bootstrap-pagination .small.text-muted {
+  display: none !important;
+}
+
+.row-rounded {
+  border-radius:1rem;
+  overflow:hidden;
+}
+.form-label {
+  margin-bottom: .5rem;
+  font-weight: 500;
+}
+ .bg-gray {
+    background-color:#fff;
+    color:#515457;
+ }
+ .breadcrumb {
+  font-size: 14px;
+}
+
+.h2, h2 {
+    font-size: 1.4rem;
+    line-height: 100%;
+  }
+  .h5, h5 {
+    font-size: 0.8rem;
+  }
+  .h3, h3 {
+    font-size: 1.4rem;
+  }
+    .h4, h4 {
+    font-size: 1.4rem;
+  }
+  .span-venda-valor, .span-locar-valor {
+    font-size: 0.8rem;
+  }
+  .small.span-locar-label, .small.span-venda-label {
+    font-size: 0.7rem;
+  }
+.small, small {
+  font-size: .8em;
+}
+
+  .h2, h2 {
+    font-size: 1.65rem;
+    line-height: 100%;
+  }
+  .h3, h3 {
+    font-size: 1.55rem;
+  }
+    .h4, h4 {
+    font-size: 1.4rem;
+  }
+  .h5, h5 {
+    font-size: 0.99rem;
+  }
+  .span-venda-valor, .span-locar-valor {
+    font-size: 0.95rem;
+  }
+  .small.span-locar-label, .small.span-venda-label {
+    font-size: 0.7rem;
+  }
+
+
+@media (min-width: 1400px) {
+  .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+    max-width: 1170px;
+  }
+}
+
+.min-height {min-height:768px}
+
+@media (min-width: 1200px) {
+  .header-title{
+    margin-bottom:0px;
+  }
+}
+    </style>
+
+</head>
+<body>
+
+    <!-- Navbar -->
+            <nav class="navbar navbar-expand-md navbar-dark bg-dark h-rem-6">
+          <div class="container">
+    
+            <a class="navbar-brand" href="http://minhaimobiliaria.app.br/"><img src="imovel2_files/F3v1DPICocF70Tz3Aak0vfhMVAZCTzHZJBEWJjvh_2RYS.png" alt="Logo" height="39px"></a>
+            <div class="collapse navbar-collapse" id="navbarsExample03">
+              <ul class="navbar-nav line-nav ms-auto mb-2 mb-sm-0">
+                <li class="nav-item ms-3">
+                <a class="nav-link p-0 d-flex flex-column" href="#">
+                  <span>Escritorio:</span>
+                  <span>35 99266-7865</span>
+                </a>
+                </li>
+                <li class="nav-item ms-3">
+                <a class="nav-link p-0 d-flex flex-column" href="#">
+                  <span>Whatsapp:</span>
+                  <span>35 99266-7865</span>
+                </a>
+                </li>
+              </ul>
+				    </div>
+            <div class="iconmenu mobile-menu">
+                <div class="iconmenu-menu--inner">
+
+
+                    <!-- Botão para abrir o popup -->
+                                            <a href="" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#authModal">
+                            Entrar
+                        </a>
+                    
+
+
+                    <a href="" style="font-size:42px" data-bs-toggle="modal" class="btn btn-outline--success border-0 p-0" data-bs-target="#staticBackdrop"><i class="bi bi-filter-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+
+                    <!--a href="" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#staticBackdropLogin">Entrar</a-->
+    	<!-- Modal  modal-fullscreen -->
+	<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+	  <div class="modal-dialog">
+		<div class="modal-content">
+		  <div class="modal-header">MENU
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+		  </div>
+		  <div class="modal-body">
+
+            <section class="py-5">
+            <ul class="navbar-nav ms-auto text-center">
+                                            <li class="nav-item"><a href="http://minhaimobiliaria.app.br/" class="nav-link">Home</a></li>
+                                            <li class="nav-item"><a href="http://minhaimobiliaria.app.br/p/quem-somos" class="nav-link">Quem somos</a></li>
+                                            <li class="nav-item"><a href="http://minhaimobiliaria.app.br/p/contato" class="nav-link">Contato</a></li>
+                                    </ul>
+            </section>
+                <section class="py-5">
+                <div class="container text-center">
+                    <h2>Fale Conosco</h2>
+
+                                            <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C+gostaria+de+mais+informa%C3%A7%C3%B5es%21" class="btn btn-success whatsapp-float" target="_blank">
+                        <i class="bi bi-whatsapp"></i> Fale conosco
+                        </a>
+                                        <br><br>
+                    <p>WhatsApp: 5511999999999</p>
+                    <p>Email: contato@minhaimobiliaria.com.br</p>
+                </div>
+            </section>
+
+		  </div>
+		</div>
+	  </div>
+	</div>
+
+
+<div class="modal fade" id="authModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="authModalLabel">Entrar</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Formulário de Login -->
+                <div id="loginForm" class="auth-form">
+                    <form id="loginFormSubmit" action="http://minhaimobiliaria.app.br/leads/login" method="POST">
+                        <input type="hidden" name="_token" value="xP6F7Kz7a7exEVRbrebLZOYpaHsPAlv2KdTb6i1j" autocomplete="off">                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">E-mail</label>
+                            <input type="email" class="form-control " id="loginEmail" name="email" required="">
+                                                    </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Senha</label>
+                            <input type="password" class="form-control " id="loginPassword" name="password" required="">
+                                                    </div>
+                        <button type="submit" class="btn btn-success w-100">Entrar</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p>Não tem conta? <a href="#" id="showSignup">Criar conta</a></p>
+                        <hr>
+                        <p>OU</p>
+                        <a href="http://minhaimobiliaria.app.br/leads/google/login" class="btn btn-outline-dark w-100">
+                            <img src="imovel2_files/google-logo_2RYS.png" alt="Google Logo"> Entrar com Google
+                        </a>
+                    </div>
+                </div>
+                <!-- Formulário de Cadastro -->
+                <div id="signupForm" class="auth-form" style="display: none;">
+                    <form id="signupFormSubmit" action="http://minhaimobiliaria.app.br/leads/register" method="POST">
+                        <input type="hidden" name="_token" value="xP6F7Kz7a7exEVRbrebLZOYpaHsPAlv2KdTb6i1j" autocomplete="off">                        <div class="mb-3">
+                            <label for="signupName" class="form-label">Nome</label>
+                            <input type="text" class="form-control " id="signupName" name="name" required="">
+                                                    </div>
+                        <div class="mb-3">
+                            <label for="signupEmail" class="form-label">E-mail</label>
+                            <input type="email" class="form-control " id="signupEmail" name="email" required="">
+                                                    </div>
+                        <div class="mb-3">
+                            <label for="signupPassword" class="form-label">Senha</label>
+                            <input type="password" class="form-control " id="signupPassword" name="password" required="">
+                                                    </div>
+                        <div class="mb-3">
+                            <label for="signupPasswordConfirm" class="form-label">Confirmar Senha</label>
+                            <input type="password" class="form-control " id="signupPasswordConfirm" name="password_confirmation" required="">
+                                                    </div>
+                        <button type="submit" class="btn btn-success w-100">Cadastrar</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p>Já tem conta? <a href="#" id="showLogin">Entrar</a></p>
+                        <hr>
+                        <p>OU</p>
+                        <a href="http://minhaimobiliaria.app.br/leads/google/login" class="btn btn-outline-dark w-100">
+                            <img src="imovel2_files/google-logo_2RYS.png" alt="Google Logo"> Cadastrar com Google
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Alternar entre formulários de login e cadastro
+    document.getElementById('showSignup').addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('signupForm').style.display = 'block';
+        document.getElementById('authModalLabel').textContent = 'Cadastrar';
+    });
+
+    document.getElementById('showLogin').addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('signupForm').style.display = 'none';
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('authModalLabel').textContent = 'Entrar';
+    });
+
+    // Submissão assíncrona para login
+    document.getElementById('loginFormSubmit').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        fetch('http://minhaimobiliaria.app.br/leads/login', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            }
+        }).then(response => response.json()).then(data => {
+            if (data.success) {
+                window.location.href = data.redirect;
+            } else {
+                alert(data.error || 'Erro no login');
+            }
+        }).catch(() => alert('Erro no login'));
+    });
+
+    // Submissão assíncrona para cadastro
+    document.getElementById('signupFormSubmit').addEventListener('submit', (e) => { // Corrigido de 'click' para 'submit'
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        fetch('http://minhaimobiliaria.app.br/leads/register', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            }
+        }).then(response => response.json()).then(data => {
+            if (data.success) {
+                window.location.href = data.redirect;
+            } else {
+                alert(data.error || 'Erro no cadastro');
+            }
+        }).catch(() => alert('Erro no cadastro'));
+    });
+</script>
+
+
+
+
+
+
+<!--div class="modal fade" id="staticBackdropLogin" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLogin" aria-hidden="true">
+	  <div class="modal-dialog">
+		<div class="modal-content">
+		  <div class="modal-header">Login
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+		  </div>
+		  <div class="modal-body">
+
+            <section class="py-5">
+            <form action="http://minhaimobiliaria.app.br/cliente">
+              <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Email</label>
+                <input type="email" class="form-control" id="exampleInputEmail1" value="flavio@teste.com.br" aria-describedby="emailHelp">
+              </div>
+              <div class="mb-3">
+                <label for="exampleInputPassword1" class="form-label">Senha</label>
+                <input type="password" class="form-control" value="exampleInputPassword1" id="exampleInputPassword1">
+              </div>
+              <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                <label class="form-check-label" for="exampleCheck1">Lembrar</label>
+              </div>
+              <button type="submit" class="btn btn-success">Enviar</button>
+            </form>
+            </section>
+
+		  </div>
+		</div>
+	  </div>
+	</div-->
+
+
+    <main>
+        
+<div class="container">
+    <div class="row pb-3 pt-4">
+        <div class="col-md-7">
+            <h1 class="h3 fw-bold header-title">
+                Apartamento para
+                Venda, 2 Quartos,
+                44m² por
+
+                R$600.000,00                                                                                     -
+
+                em Jardim Maia - Guarulhos / São Paulo
+            </h1>
+
+        </div>
+        <div class="col-md-5">
+            <div class="d-flex justify-content-end">
+                <div>
+                    <div class="div-price-modal-favorite-button d-flex justify-content-end align-items-center gap-2 pb-2">
+                        <div class="price-space">
+                            <h5>
+                                R$600.000,00                                                                                                                                                                                                </h5>
+                        </div>
+                        <div class="favorite-button">
+                                                                                                <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#authModal">
+                                        <div class="heartSuit">
+                                            <i class="bi bi-suit-heart"></i>
+                                        </div>
+                                    </button>
+                                                        </div>
+                        <div class="modal-button">
+                            <button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#shareModal">
+                                <i class="bi bi-share"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="main-information">
+                        <div class="info-primary d-flex justify-content-end align-items-center gap-3">
+                            <div class="item-info usable_floor_area"><span> 44.00 m²</span></div>
+                            <div class="item-info gross_floor_area"><span> 44.00 m²</span></div>
+                            <div class="item-info bathrooms"><span> 2 Banheiros </span></div>
+                            <div class="item-info garages"><span> 1 Vagas </span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row pb-3">
+        <div class="col-md-11">
+          
+          <nav style="--bs-breadcrumb-divider: '&gt;';" aria-label="breadcrumb">
+              <ol class="breadcrumb mb-0">
+                  <li class="breadcrumb-item">
+                      <a class="text-secondary text-decoration-none" href="http://minhaimobiliaria.app.br/">Home</a>
+                  </li>
+                  <li class="breadcrumb-item">
+                      <a class="text-secondary text-decoration-none" href="http://minhaimobiliaria.app.br/imoveis">Imóveis</a>
+                  </li>
+                                        <li class="breadcrumb-item">
+                          <a class="text-secondary text-decoration-none" href="http://minhaimobiliaria.app.br/imoveis?finalidade=Residencial">
+                            Residencial
+                          </a>
+                      </li>
+                                                          <li class="breadcrumb-item">
+                          <a class="text-secondary text-decoration-none" href="http://minhaimobiliaria.app.br/imoveis?type=Apartamento">
+                            Apartamento
+                          </a>
+                      </li>
+                                    <li class="breadcrumb-item active text-dark" aria-current="page">
+                      Jardim Maia &gt; Guarulhos &gt; São Paulo &gt; Apartamento Alto Padrão Com 2 Dormitórios á Venda
+                  </li>
+              </ol>
+          </nav>
+        </div>
+        <div class="col-md-1 d-flex justify-content-end fw-bold">
+            AP4087
+        </div>
+    </div>
+</div>
+
+
+
+<style>
+  .popup-grid {
+    /* Garante que a div tenha scroll */
+    overflow-y: auto; /* Scroll vertical */
+    overflow-x: hidden; /* Evita scroll horizontal */
+}
+
+/* Estilização do scroll para navegadores baseados em WebKit (Chrome, Edge, Safari) */
+.popup-grid::-webkit-scrollbar {
+    width: 8px; /* Largura do scroll, para ser discreto */
+}
+
+.popup-grid::-webkit-scrollbar-track {
+    background: transparent; /* Fundo do scroll transparente para discrição */
+}
+
+.popup-grid::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.7); /* Cor branca com leve transparência */
+    border-radius: 4px; /* Bordas arredondadas para um visual discreto */
+}
+
+.popup-grid::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.9); /* Branca com menos transparência ao passar o mouse */
+}
+
+/* Estilização do scroll para Firefox */
+.popup-grid {
+    scrollbar-color: rgba(255, 255, 255, 0.7) transparent; /* Cor do thumb branca e track transparente */
+    scrollbar-width: thin; /* Scroll fino para discrição */
+}
+    .price-space h5 {
+        margin: 0;
+    }
+  .vitrine-imagens {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    max-height: 500px;
+    overflow: hidden;
+  }
+
+  .vitrine-imagens-left, .vitrine-imagens-rigth {
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .vitrine-imagens-left {
+    width: 50%;
+  }
+
+  .vitrine-imagens-left div {
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+  }
+
+  .vitrine-imagens-left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s ease;
+  }
+
+  .vitrine-imagens-left img:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+  }
+
+  .vitrine-imagens-rigth {
+    width: 50%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  .vitrine-imagens-rigth div {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #fff;
+  }
+
+  .vitrine-imagens-rigth img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform .3s ease;
+  }
+
+  .vitrine-imagens-rigth img:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+  }
+
+  .vitrine-imagens-rigth div:last-child::after {
+    content: "Ver mais";
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(7, 71, 166, 0.8);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  /* Popup fullscreen */
+  .popup-fullscreen {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    display: none;
+    flex-direction: column;
+    z-index: 2000;
+  }
+
+  .popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    color: #fff;
+  }
+
+  .popup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    padding: 20px;
+    overflow-y: auto;
+    flex-grow: 1;
+  }
+
+ .popup-grid img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 0;
+    transition: transform .3s;
+}
+
+  .popup-grid img:hover {
+    cursor: pointer;
+  }
+
+  /* Zoom modal */
+  .zoom-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .zoom-modal img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+  }
+
+  .zoom-controls {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 30px;
+    transform: translateY(-50%);
+  }
+
+  .zoom-controls button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    border-radius: 50%;
+    width: auto;
+    height: auto;
+    line-height: 0;
+  }
+
+    .zoom-controls button i {
+        font-size: 50px !important;
+    }
+
+  @media (max-width: 768px) {
+    .vitrine-imagens {
+      flex-direction: column;
+    }
+    .vitrine-imagens-left,
+    .vitrine-imagens-rigth {
+      width: 100%;
+    }
+    .vitrine-imagens-left div {
+      height: 250px;
+    }
+  }
+
+  /* Estilos para o conteúdo do modal de compartilhamento */
+  .modal .this-imovel {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .modal #this-imovel {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+
+  .modal #title-share {
+    font-size: 14px;
+    margin: 0;
+    color: #666;
+  }
+
+  .modal .buttons-share ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+  }
+
+  .modal .buttons-share li a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #1a1a1a;
+    padding: 10px;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+
+  .modal .buttons-share li a:hover {
+    background: #f0f0f0;
+  }
+
+  .modal .buttons-share i {
+    font-size: 20px;
+    margin-bottom: 5px;
+  }
+
+  .modal .buttons-share p {
+    font-size: 12px;
+    margin: 0;
+  }
+
+  .modal #copied-link {
+    text-align: center;
+    color: green;
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+  }
+
+  #contactModal { /*impportante manter*/
+    z-index: 999999;
+    }
+
+.nav-container.hidden-md-down.has-photos {
+  position: absolute;
+  z-index: 99;
+  right: auto;
+  height: auto !important;
+  left: 25px;
+  display: flex;
+  bottom: 25px;
+}
+
+.nav-container.hidden-md-down.has-photos div {
+    height: auto !important;
+}
+
+.vitrine-imagens-rigth .show-gallery {
+  position: absolute;
+  bottom: 25px;
+  right: 25px;
+}
+.vitrine-imagens-left {
+  position: relative;
+}
+
+.vitrine-imagens-left div.mover {
+  height: auto !important;
+}
+
+.vitrine-imagens-rigth div:last-of-type img {
+    filter: blur(0.5rem) brightness(0.75);
+}
+.nav-container.hidden-md-down.has-video {
+  position: absolute;
+  z-index: 9;
+  bottom: 25px;
+  left: 25px;
+}
+  @media (max-width: 768px) {
+    .modal .buttons-share ul {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
+
+<style>
+/* Estilos (mesmo do Google, adaptado) */
+.secao-imovel-mapa { background-color: #f8f9fa; }
+.titulo-mapa { color: #495057; }
+.icone-mapa { color: #198754; }
+.navegacao-categorias-mapa .btn-group { border-radius: 6px; overflow: hidden; }
+/*.botao-navegacao-categoria { background-color: #fff; border: 1px solid #dee2e6; color: #6c757d; transition: all 0.2s ease; }
+.botao-navegacao-categoria:hover { background-color: #e9ecef; color: #495057; }
+.botao-navegacao-categoria-ativo { background-color: #198754; border-color: #198754; color: #fff !important; }*/
+.caixa-mapa-mapa-borrado { border: 2px dashed #dee2e6; transition: filter 0.3s ease; }
+.caixa-mapa-mapa-borrado:hover { filter: blur(3px); }
+caixa-mapa { border-radius: 0.25rem; overflow:hidden;}
+/*.caixa-mapa { box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }*/
+@media (max-width: 768px) { .caixa-mapa { height: 300px; } .navegacao-categorias-mapa .btn-group-sm { flex-wrap: wrap; } }
+
+.botao-navegacao-categoria {
+  border-radius:25px !important;
+  padding:5px 20px !important;
+}
+
+/* Loading e mensagens para categorias */
+.loading-poi, .msg-poi {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.9);
+    padding: 15px;
+    border-radius: 8px;
+    z-index: 1000;
+    text-align: center;
+    font-size: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.msg-poi {
+    color: #6c757d;
+}
+.container-mapa {
+  position: relative;
+}
+#borrar-mapa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  display: flex;
+  z-index: 9999;
+  filter: blur(0px);
+  width: 100%;
+  transition: filter 0.3s ease;
+background-image: url("https://cdn1.valuegaia.com.br/gaiasite/others/blurred_map.png");
+  background-size: cover;
+  border-radius: 1rem;
+  align-items: center;
+  justify-content: center;
+   overflow:hidden;
+}
+</style>
+
+<style>
+.gallery-multimedia {
+        max-width: 1460px;
+        margin: 0 auto;
+    }
+    .image-grid-container {
+        position: relative;
+        display: block;
+        width: 100%;
+        max-height: 520px;
+    }
+    .image-grid {
+        position: relative;
+        display: grid;
+        width: 100%;
+        height: 520px;
+        gap: 4px;
+        border-radius: 1rem;
+        overflow: hidden;
+    }
+    /* Ajuste dinâmico do grid com base no número de imagens */
+    .image-grid.has-1 {
+        grid-template-columns: 1fr; /* 1 imagem ocupa 100% */
+        grid-template-rows: 520px;
+    }
+    .image-grid.has-2 {
+        grid-template-columns: repeat(2, 1fr); /* 2 imagens, cada uma com 50% */
+        grid-template-rows: 520px;
+    }
+    .image-grid.has-3 {
+        grid-template-columns: repeat(3, 1fr); /* 3 imagens, cada uma com 33% */
+        grid-template-rows: 520px;
+    }
+    .image-grid.has-4, .image-grid.has-5 {
+        grid-template-columns: repeat(4, 1fr); /* Layout atual para 4 ou 5 imagens */
+        grid-template-rows: repeat(2, 258px); /* (520px - 4px gap) / 2 */
+    }
+    .image-grid-item {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+    }
+    /* Posicionamento para 4 ou 5 imagens */
+    .image-grid.has-4 .grid-1, .image-grid.has-5 .grid-1 {
+        grid-column: 1 / span 2;
+        grid-row: 1 / span 2;
+    }
+    .image-grid.has-4 .grid-2, .image-grid.has-5 .grid-2 {
+        grid-column: 3 / span 1;
+        grid-row: 1 / span 1;
+    }
+    .image-grid.has-4 .grid-3, .image-grid.has-5 .grid-3 {
+        grid-column: 3 / span 1;
+        grid-row: 2 / span 1;
+    }
+    .image-grid.has-4 .grid-4, .image-grid.has-5 .grid-4 {
+        grid-column: 4 / span 1;
+        grid-row: 1 / span 1;
+    }
+    .image-grid.has-5 .grid-5 {
+        grid-column: 4 / span 1;
+        grid-row: 2 / span 1;
+    }
+    /* Posicionamento para 1, 2 ou 3 imagens */
+    .image-grid.has-1 .grid-1, .image-grid.has-2 .grid-1, .image-grid.has-3 .grid-1 {
+        grid-column: 1 / span 1;
+        grid-row: 1 / span 1;
+    }
+    .image-grid.has-2 .grid-2, .image-grid.has-3 .grid-2 {
+        grid-column: 2 / span 1;
+        grid-row: 1 / span 1;
+    }
+    .image-grid.has-3 .grid-3 {
+        grid-column: 3 / span 1;
+        grid-row: 1 / span 1;
+    }
+    .image-property {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        cursor: pointer;
+    }
+    .image-property.main-image {
+        width: 100%;
+        height: 520px;
+    }
+
+    /* Responsividade para telas menores (celulares) */
+@media (max-width: 767.98px) {
+    .image-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        height: auto;
+    }
+    .image-grid.has-1 {
+        grid-template-columns: 1fr;
+        grid-template-rows: 200px;
+    }
+    .image-grid.has-2 {
+        grid-template-columns: 1fr; /* 2 imagens, cada uma com 100%, uma abaixo da outra */
+        grid-template-rows: repeat(2, 200px);
+    }
+    .image-grid.has-3 {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 120px;
+    }
+    .image-grid.has-4, .image-grid.has-5 {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto repeat(2, 120px);
+    }
+    .image-grid.has-1 .grid-1 {
+        grid-column: 1 / span 1;
+        grid-row: 1 / span 1;
+    }
+    .image-grid.has-2 .grid-1 {
+        grid-column: 1 / span 1;
+        grid-row: 1 / span 1;
+    }
+    .image-grid.has-2 .grid-2 {
+        grid-column: 1 / span 1;
+        grid-row: 2 / span 1;
+    }
+    .image-grid.has-3 .grid-1 {
+        grid-column: 1 / span 1;
+        grid-row: 1 / span 1;
+    }
+    .image-grid.has-3 .grid-2 {
+        grid-column: 1 / span 1;
+        grid-row: 2 / span 1;
+    }
+    .image-grid.has-3 .grid-3 {
+        grid-column: 1 / span 1;
+        grid-row: 3 / span 1;
+    }
+    .image-grid.has-4 .grid-1, .image-grid.has-5 .grid-1 {
+        grid-column: 1 / span 2;
+        grid-row: 1 / span 1;
+    }
+    .image-grid.has-4 .grid-2, .image-grid.has-5 .grid-2 {
+        grid-column: 1 / span 1;
+        grid-row: 2 / span 1;
+    }
+    .image-grid.has-4 .grid-3, .image-grid.has-5 .grid-3 {
+        grid-column: 2 / span 1;
+        grid-row: 2 / span 1;
+    }
+    .image-grid.has-4 .grid-4, .image-grid.has-5 .grid-4 {
+        grid-column: 1 / span 1;
+        grid-row: 3 / span 1;
+    }
+    .image-grid.has-5 .grid-5 {
+        grid-column: 2 / span 1;
+        grid-row: 3 / span 1;
+    }
+    .image-property.main-image {
+        height: 200px;
+    }
+    .image-grid.has-2 .image-property,
+    .image-grid.has-3 .image-property:not(.main-image),
+    .image-grid.has-4 .image-property:not(.main-image),
+    .image-grid.has-5 .image-property:not(.main-image) {
+        height: 120px;
+    }
+}
+    </style>
+
+
+<style>
+
+
+.date-item, .time-item {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    min-width: 70px;
+    text-align: center;
+}
+
+.date-item.active,
+.time-item.active {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.toggle-btn.active {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.visit-type.active {
+    background: #198754;
+    color: #fff;
+}
+
+</style>
+
+
+<div id="gallery-multimedia" class="gallery-multimedia container container-video">
+    <div class="image-grid-container">
+                    <div class="image-grid has-5">
+                                    <div class="image-grid-item grid-1">
+                        <img src="imovel2_files/68ed18d5a30ec_2RYS.webp" class="image-property main-image" alt="Imagem 1 do imóvel">
+                    </div>
+                                    <div class="image-grid-item grid-2">
+                        <img src="imovel2_files/68ed18da1a722_2RYS.webp" class="image-property " alt="Imagem 2 do imóvel">
+                    </div>
+                                    <div class="image-grid-item grid-3">
+                        <img src="imovel2_files/68ed18da9f1f4_2RYS.webp" class="image-property " alt="Imagem 3 do imóvel">
+                    </div>
+                                    <div class="image-grid-item grid-4">
+                        <img src="imovel2_files/68ed18db2da59_2RYS.webp" class="image-property " alt="Imagem 4 do imóvel">
+                    </div>
+                                    <div class="image-grid-item grid-5">
+                        <img src="imovel2_files/68ed18dbb7c12_2RYS.webp" class="image-property " alt="Imagem 5 do imóvel">
+                    </div>
+                            </div>
+            </div>
+</div>
+
+    <div id="hidden-btn-container" class="container mt-3">
+        <div class="row">
+            <div class="col-md-12">
+                <button id="contactBtn" class="btn btn-success nav-button-outline contactBtn">Gostou? Entre em contato</button>
+                <button class="btn btn-success active"><i class="bi bi-images"></i> Fotos</button>
+                <button id="show-vitrine-video" class="btn btn-light show-vitrine-video"><i class="bi bi-play"></i> Vídeo</button>                <button id="show-mapa" class="btn btn-light nav-item"><i class="bi bi-map"></i> Mapa</button>                <button id="show-gallery" class="btn btn-outline-success nav-item show-gallery">Ver mais fotos</button>
+            </div>
+        </div>
+    </div>
+
+
+
+<div id="vitrine-video" class="container container-video" style="display:none;">
+  <div class="row g-0">
+    <div class="col-md-12 position-relative">
+
+      <div class="vitrine-video row-rounded">
+        <iframe class="row-rounded" width="100%" height="520" src="imovel2_files/CRsMAmqKiWc_2RYS.htm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+        <div class="nav-container hidden-md-down has-video">
+            <div class="nav-button">
+                <div class="mover">
+                    <button id="show-vitrine-imagens" class="btn btn-light nav-item show-vitrine-imagens"><i class="bi bi-images"></i> Fotos</button>
+                    <button class="btn btn-success active"><i class="bi bi-play"></i> Vídeo</button>                    <button id="show-mapa-out-video" class="btn btn-light nav-item"><i class="bi bi-map"></i> Mapa</button>                </div>
+            </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div class="popup-fullscreen" id="popupGallery">
+  <div class="popup-header">
+    <div>
+      <button id="contactBtn" class="contactBtn btn btn-success">Gostou? Entrar em contato</button>
+    </div>
+
+    <div>
+      <button class="btn btn-success ative"><i class="bi bi-images"></i> Fotos</button>
+      <button id="show-video-out-popup" class="btn btn-outline-secondary"><i class="bi bi-play"></i> Vídeo</button>      <button id="show-mapa-out-popup" class="btn btn-outline-secondary"><i class="bi bi-map"></i> Mapa</button>    </div>
+
+    <div>
+      <button id="closePopup" class="btn btn-success"><i class="bi bi-x-lg"></i></button>
+    </div>
+  </div>
+  <div class="popup-grid" id="popupImages"></div>
+</div>
+
+
+<div class="zoom-modal" id="zoomModal">
+  <button class="btn-close btn-close-white position-absolute top-0 end-0 m-4" id="closeZoom"></button>
+  <img id="zoomImage" src="" alt="">
+  <div class="zoom-controls">
+    <button id="prevImg"><i class="bi bi-chevron-left"></i></button>
+    <button id="nextImg"><i class="bi bi-chevron-right"></i></button>
+  </div>
+</div>
+
+
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="contactModalLabel">Entrar em Contato</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row mb-4">
+          <div class="col-md-4">
+            <img src="imovel2_files/68ed18d5a30ec_2RYS.webp" alt="Imagem do imóvel" class="img-fluid rounded" style="height: 200px; object-fit: cover;">
+          </div>
+          <div class="col-md-8">
+            <h6 class="mb-2">Apartamento para Residencial, 44.00 m² por R$ 600.000,00 - Jardim Maia - Guarulhos / São Paulo</h6>
+            <p class="mb-1"><strong>Referência:</strong> AP4087</p>
+            <p class="mb-1"><strong>Finalidade:</strong> Residencial</p>
+            <p class="mb-0"><strong>Preço:</strong> R$ 600.000,00</p>
+          </div>
+        </div>
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input type="text" class="form-control" required="">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Telefone</label>
+            <input type="tel" class="form-control" required="">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" required="">
+          </div>
+          <div class="text-end">
+            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Fechar</button>
+            <button type="submit" class="btn btn-primary">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="shareModal" tabindex="-1" aria-labelledby="shareModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="shareModalLabel">Compartilhe este imóvel</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="this-imovel">
+          <img src="imovel2_files/68ed18d5a30ec_2RYS.webp" alt="Compartilhamento de imagem - Apartamento para Residencial, 44.00 m² por R$ 600.000,00 - Jardim Maia - Guarulhos / São Paulo" id="this-imovel">
+          <p id="title-share">Apartamento para Residencial, 44.00 m² por R$ 600.000,00 - Jardim Maia - Guarulhos / São Paulo</p>
+        </div>
+        <div class="buttons-share">
+          <ul>
+            <li><a id="copy-link"><i class="bi bi-copy"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-copy" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"></path>
+</svg></i><p>Copiar link</p></a></li>
+            <li><a id="email" href="mailto:?subject=Apartamento+para+Residencial%2C+44.00+m%C2%B2+por+R%24+600.000%2C00+-+Jardim+Maia+-+Guarulhos+%2F+S%C3%A3o+Paulo&amp;body=D%C3%AA%20uma%20olhada%20neste%20im%C3%B3vel:%20http://minhaimobiliaria.app.br/imovel/64"><i class="bi bi-envelope"></i><p>E-mail</p></a></li>
+            <li><a id="whatsapp" href="https://wa.me/559999999999?text=D%C3%AA+uma+olhada+neste+im%C3%B3vel%3A+Apartamento+para+Residencial%2C+44.00+m%C2%B2+por+R%24+600.000%2C00+-+Jardim+Maia+-+Guarulhos+%2F+S%C3%A3o+Paulo+http%3A%2F%2Fminhaimobiliaria.app.br%2Fimovel%2F64" target="_blank"><i class="bi bi-whatsapp"></i><p>Whatsapp</p></a></li>
+            <li><a id="twitter" href="https://twitter.com/intent/tweet?text=Apartamento+para+Residencial%2C+44.00+m%C2%B2+por+R%24+600.000%2C00+-+Jardim+Maia+-+Guarulhos+%2F+S%C3%A3o+Paulo&amp;url=http://minhaimobiliaria.app.br/imovel/64" target="_blank"><i class="bi bi-twitter"></i><p>Twitter</p></a></li>
+            <li><a id="facebook" href="https://www.facebook.com/sharer/sharer.php?u=http://minhaimobiliaria.app.br/imovel/64&amp;quote=Apartamento+para+Residencial%2C+44.00+m%C2%B2+por+R%24+600.000%2C00+-+Jardim+Maia+-+Guarulhos+%2F+S%C3%A3o+Paulo" target="_blank"><i class="bi bi-facebook"></i><p>Facebook</p></a></li>
+            <li><a id="messenger" href="https://www.facebook.com/dialog/send?link=http://minhaimobiliaria.app.br/imovel/64&amp;app_id=966242223397117&amp;redirect_uri=http%3A%2F%2Fminhaimobiliaria.app.br%2Fimovel%2F64" target="_blank"><i class="bi bi-messenger"></i><p>Messenger</p></a></li>
+            <li><a id="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=http://minhaimobiliaria.app.br/imovel/64&amp;title=Apartamento+para+Residencial%2C+44.00+m%C2%B2+por+R%24+600.000%2C00+-+Jardim+Maia+-+Guarulhos+%2F+S%C3%A3o+Paulo" target="_blank"><i class="bi bi-linkedin"></i><p>Linkedin</p></a></li>
+            <li><a id="pinterest" href="https://pinterest.com/pin/create/button/?url=http://minhaimobiliaria.app.br/imovel/64&amp;media=http%3A%2F%2Fminhaimobiliaria.app.br%2Fstorage%2Fimoveis%2F68ed18d5a30ec.webp&amp;description=Apartamento+para+Residencial%2C+44.00+m%C2%B2+por+R%24+600.000%2C00+-+Jardim+Maia+-+Guarulhos+%2F+S%C3%A3o+Paulo" target="_blank"><i class="bi bi-pinterest"></i><p>Pinterest</p></a></li>
+          </ul>
+        </div>
+        <p id="copied-link">Link copiado!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="container py-4">
+    <div class="row">
+        <!-- Galeria -->
+        <div class="col-md-8">
+            <div class="mb-4 mt-3 pr-60">
+                <div class="imovel-titulo mb-4">
+                    <h4>
+                        Apartamento para
+                        Venda, 2 Quartos,
+                        44m² por
+
+                        R$600.000,00                                                                                                                             -
+
+                        em Jardim Maia - Guarulhos / São Paulo
+
+                        <hr>
+                        IPTU R$220,00
+                    </h4>
+                </div>
+
+                <div class="imovel-detalhes mb-5">
+                    <ul class="list-group mb-3 d-grid gap-2" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                                                <li class="d-flex align-items-center">
+                            <i class="bi bi-aspect-ratio me-2 text-success"></i>&nbsp;44m² tot.
+                        </li>
+                                                                        <li class="d-flex align-items-center">
+                            <i class="bi bi-bounding-box me-2 text-success"></i>&nbsp;44m² útil
+                        </li>
+                                                                        <li class="d-flex align-items-center">
+                            <i class="bi bi-house-door me-2 text-success"></i>&nbsp;2  quartos                         </li>
+                                                                        <li class="d-flex align-items-center">
+                            <i class="bi bi-door-open me-2 text-success"></i>&nbsp;1  suíte                         </li>
+                                                                        <li class="d-flex align-items-center">
+                            <i class="bi bi-droplet-half me-2 text-success"></i>&nbsp;2  banheiros                         </li>
+                                                                                                                                                <li class="d-flex align-items-center">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-car-front-fill me-2 text-success" viewBox="0 0 16 16">
+                            <path d="M2.52 3.515A2.5 2.5 0 0 1 4.82 2h6.362c1 0 1.904.596 2.298 1.515l.792 1.848c.075.175.21.319.38.404.5.25.855.715.965 1.262l.335 1.679q.05.242.049.49v.413c0 .814-.39 1.543-1 1.997V13.5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-1.338c-1.292.048-2.745.088-4 .088s-2.708-.04-4-.088V13.5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-1.892c-.61-.454-1-1.183-1-1.997v-.413a2.5 2.5 0 0 1 .049-.49l.335-1.68c.11-.546.465-1.012.964-1.261a.8.8 0 0 0 .381-.404l.792-1.848ZM3 10a1 1 0 1 0 0-2 1 1 0 0 0 0 2m10 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2M6 8a1 1 0 0 0 0 2h4a1 1 0 1 0 0-2zM2.906 5.189a.51.51 0 0 0 .497.731c.91-.073 3.35-.17 4.597-.17s3.688.097 4.597.17a.51.51 0 0 0 .497-.731l-.956-1.913A.5.5 0 0 0 11.691 3H4.309a.5.5 0 0 0-.447.276L2.906 5.19Z"></path>
+                          </svg>&nbsp;1  vaga                         </li>
+                                                                    </ul>
+                </div>
+
+                <div class="imovel-descricao">
+                   <h4>Sobre o imóvel</h4>
+                    <p class="mt-3"><strong>Apartamento Alto Padrão Com 2 Dormitórios á Venda</strong> - Descubra o seu novo lar no Beach Class Jaqueira!
+Imagine morar perto de um dos parques mais bonitos do Recife, rodeado de natureza, tranquilidade e boas energias. Nosso Apartamento na Zona Norte oferece muito mais do que conforto: é um espaço feito para você se sentir em casa, com piscina, academia e segurança 24h para sua paz de espírito. Seja para férias, temporada ou uma nova fase da sua vida, aqui você encontra um cantinho especial, perto do Parque da Jaqueira e das melhores atrações da cidade.
+Venha viver momentos inesquecíveis! Entre em contato e garanta seu espaço nesse refúgio de bem-estar.</p>
+
+                </div>
+
+
+
+                <div class="imovel-caracteristicas mb-5">
+
+                
+                    
+                    
+                    <hr>
+                     <h4>Característica do imóvel</h4>
+                        <ul class="list-unstyled mb-3">
+                                                            <li><i class="bi bi-check2"></i> Acesso à Internet</li>
+                                                            <li><i class="bi bi-check2"></i> Alarme</li>
+                                                            <li><i class="bi bi-check2"></i> Lava Roupa</li>
+                                                            <li><i class="bi bi-check2"></i> Micro-Ondas</li>
+                                                            <li><i class="bi bi-check2"></i> Varanda</li>
+                                                            <li><i class="bi bi-check2"></i> Sala de jantar</li>
+                                                            <li><i class="bi bi-check2"></i> Sala de TV</li>
+                                                    </ul>
+                    
+                
+                            </div>
+
+            </div>
+        </div>
+
+        <!-- Detalhes -->
+        <div class="col-md-4">
+
+
+            <div class="card shadow-sm p-3">
+                <h5 class="mb-3">Entrar em contato</h5>
+
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true">Mensagem</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="false" tabindex="-1">Agendar visita</button>
+                </li>
+                </ul>
+                <div class="tab-content" id="myTabContent">
+                <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                        <div id="mensagem-box">
+
+                        <input type="text" id="nome" class="form-control mb-2" placeholder="Nome*">
+
+                        <input type="text" id="whatsapp" class="form-control mb-2" placeholder="WhatsApp*">
+
+                        <input type="email" id="email" class="form-control mb-2" placeholder="E-mail*">
+
+                        <textarea id="mensagem" class="form-control mb-3">Olá! Tenho interesse no imóvel código AP4087. Poderia me passar mais informações?</textarea>
+
+
+                        <div class="d-flex mb-3">
+                            <button class="btn btn-success w-100" data-bs-toggle="tab" data-bs-target="#contato">
+                                Enviar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                    <div id="visita-box">
+                        <h6>Selecione a data</h6>
+
+                        <div class="d-flex overflow-auto mb-3" id="date-list"><div class="date-item" data-date="2026-12-03">03/12</div><div class="date-item" data-date="2026-12-04">04/12</div><div class="date-item" data-date="2026-12-05">05/12</div><div class="date-item" data-date="2026-12-06">06/12</div><div class="date-item" data-date="2026-12-07">07/12</div><div class="date-item" data-date="2026-12-08">08/12</div><div class="date-item" data-date="2026-12-09">09/12</div><div class="date-item" data-date="2026-12-10">10/12</div><div class="date-item" data-date="2026-12-11">11/12</div><div class="date-item" data-date="2026-12-12">12/12</div><div class="date-item" data-date="2026-12-13">13/12</div><div class="date-item" data-date="2026-12-14">14/12</div><div class="date-item" data-date="2026-12-15">15/12</div><div class="date-item" data-date="2026-12-16">16/12</div><div class="date-item" data-date="2026-12-17">17/12</div></div>
+
+                        <h6>Selecione o melhor horário</h6>
+
+                        <div class="d-flex flex-wrap gap-2 mb-3" id="time-list"><div class="time-item">08:00</div><div class="time-item">09:00</div><div class="time-item">10:00</div><div class="time-item">11:00</div><div class="time-item">14:00</div><div class="time-item">15:00</div><div class="time-item">16:00</div><div class="time-item">17:00</div></div>
+
+                        <h6>Tipo de visita</h6>
+
+                        <div class="d-flex mb-3">
+                            <button class="btn btn-outline-secondary w-50 visit-type active" data-type="presencial">
+                                Presencial
+                            </button>
+                            <button class="btn btn-outline-secondary w-50 visit-type" data-type="online">
+                                Online
+                            </button>
+                        </div>
+
+                        <div class="d-flex mb-3">
+                            <button class="btn btn-success w-100" data-bs-toggle="tab" data-bs-target="#contato">
+                                Agendar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-4 border-0">
+                <div class="tab-pane fade show active" id="info" role="tabpanel">
+
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="imovel2_files/691f2e76dfd82_2RYS.webp" class="rounded-circle me-2" alt="Avatar de Pedro Rique" width="42" height="42" style="object-fit: cover;">
+                        <div>
+                            <strong class="d-block text-success">Pedro Rique</strong>
+                            <small class="text-muted d-block">CRECI: 13245 </small>
+                </div>
+            </div>
+
+            <!--div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-bottom">
+                <ul class="nav nav-tabs card-header-tabs" id="imovelTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="info-tab" data-bs-toggle="tab" data-bs-target="#info" type="button" role="tab">
+                        Informações
+                    </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="contato-tab" data-bs-toggle="tab" data-bs-target="#contato" type="button" role="tab">
+                        Contato
+                    </button>
+                    </li>
+                </ul>
+                </div>
+
+                <div class="card-body tab-content" id="imovelTabsContent">
+
+                <div class="tab-pane fade show active" id="info" role="tabpanel">
+                    <div class="text-center mb-3">
+                    <h5 class="fw-bold">R$ 650,00 / mês</h5>
+                    <small class="text-muted d-block mb-2">IPTU: R$ 50,00 / ano</small>
+                    </div>
+                    <hr>
+                    <div class="d-flex align-items-center mb-3">
+                    <img src="https://cdn1.valuegaia.com.br/logotipo/3292/db10ac28dff05a0cc317588893e6aa20-blob" alt="Imobiliária" class="img-fluid me-3 rounded">
+                    <div>
+                        <strong class="d-block text-success">Domínio Zago Imóveis</strong>
+                        <small class="text-muted d-block">CRECI: 8582</small>
+                    </div>
+                    </div>
+                    <button class="btn btn-success w-100" data-bs-toggle="tab" data-bs-target="#contato">
+                    Quero mais informações
+                    </button>
+                </div>
+
+
+                <div class="tab-pane fade" id="contato" role="tabpanel">
+                    <h6 class="fw-bold mb-3">Tenho interesse neste imóvel</h6>
+                    <form id="form-contato-imovel" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <input type="text" name="nome" class="form-control" placeholder="Nome" required>
+                        <div class="invalid-feedback">Informe seu nome.</div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="tel" name="telefone" class="form-control" placeholder="Telefone" required>
+                        <div class="invalid-feedback">Informe um telefone válido.</div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="email" name="email" class="form-control" placeholder="E-mail" required>
+                        <div class="invalid-feedback">Informe um e-mail válido.</div>
+                    </div>
+                    <div class="mb-3">
+                        <textarea name="mensagem" rows="3" class="form-control" placeholder="Mensagem (opcional)"></textarea>
+                    </div>
+
+                    <p class="small text-muted">
+                        Ao enviar, concordo com os <a href="#" target="_blank">termos de uso</a> e a <a href="#" target="_blank">política de privacidade</a>.
+                    </p>
+
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="bi bi-send me-1"></i> Enviar mensagem
+                    </button>
+                    </form>
+                </div>
+                </div>
+            </div-->
+
+            
+        </div>
+    </div>
+</div>
+
+<div id="localizacao-imovel" class="container container-mapa localizacao-imovel mb-5 mt-5 text-center">
+  <div class="row mb-4 row-title-mapa">
+    <div class="col-md-12 text-left">
+      <svg class="map-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M1 6V22L8 18L16 22L23 18V2L16 6L8 2L1 6Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M8 2V18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M16 6V22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <h4>Nas proximidades do imóvel</h4>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="container-mapa">
+        <div id="categorias-nav-mapa" class="categorias-nav-mapa mb-4 text-center" style="width:100%; display:none;">
+          <nav class="navegacao-categorias-mapa mb-4" aria-label="Navegação do mapa">
+            <div class="btn-groups text-left btn-group-sm g-4 w-100" role="group">
+              <button class="botao-navegacao-categoria btn btn-outline-dark border-0 rounded" data-categoria="empresas">Empresas</button>
+              <button class="botao-navegacao-categoria btn btn-outline-dark border-0" data-categoria="atracoes_turisticas">Atrações turísticas</button>
+              <button class="botao-navegacao-categoria btn btn-outline-dark border-0" data-categoria="edificios_publicos">Edifícios públicos</button>
+              <button class="botao-navegacao-categoria btn btn-outline-dark border-0" data-categoria="servicos_medicos">Serviços médicos</button>
+              <button class="botao-navegacao-categoria btn btn-outline-dark border-0" data-categoria="parques">Parques</button>
+              <button class="botao-navegacao-categoria btn btn-outline-dark border-0" data-categoria="locais_religiosos">Locais religiosos</button>
+              <button class="botao-navegacao-categoria btn btn-outline-dark border-0" data-categoria="escolas">Escolas</button>
+              <button class="botao-navegacao-categoria btn btn-outline-dark border-0" data-categoria="complexos_esportivos">Complexos esportivos</button>
+            </div>
+          </nav>
+        </div>
+        <div id="canvas-mapa" class="caixa-mapa" style="height: 520px; width: 100%; border-radius: 1rem; overflow: hidden;"></div>
+        <div id="borrar-mapa" class="borrar-mapa" style="width:100%;">
+            <button id="hidden-borrar-mapa" class="btn btn-success btn-lg">Clique para ver o mapa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <div class="container mb-5 mt-5">
+        <div class="row">
+            <div class="col-12">
+                <p><small>
+                    IMPORTANTE: As informações exibidas nesta página fazem parte de um anúncio publicitário: Edícula de 50 m² Fabrício - Uberaba, aluguel por R$ 650/mês. O Portal não garante a precisão ou veracidade do anúncio ou de qualquer informação associada a ele. O Portal não possui controle sobre este conteúdo, que é de responsabilidade da imobiliária Dominio Zago Imóveis. Todas as informações são fornecidas e mantidas por Dominio Zago Imóveis.
+                </small></p>
+            </div>
+        </div>
+    </div>
+
+<style>
+/* Estilos para loading e mensagens */
+.loading-poi, .msg-poi {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.9);
+    padding: 15px;
+    border-radius: 8px;
+    z-index: 1000;
+    text-align: center;
+    font-size: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.msg-poi {
+    color: #6c757d;
+}
+.botao-navegacao-categoria.active {
+    background: #343a40 !important;
+    color: white !important;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    let tipo = 'mensagem';
+    let dataSelecionada = null;
+    let horaSelecionada = null;
+    let modalidade = 'presencial';
+    let enviando = false;
+
+    const imovelId = 64;
+    const btnEnviar = document.getElementById('btnAgendar');
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+
+    const mensagemBox = document.getElementById('mensagem-box');
+    const visitaBox = document.getElementById('visita-box');
+    const dateList = document.getElementById('date-list');
+    const timeList = document.getElementById('time-list');
+
+    /*
+    |--------------------------------------------------------------------------
+    | TOGGLE MENSAGEM / VISITA
+    |--------------------------------------------------------------------------
+    */
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+
+            document.querySelectorAll('.toggle-btn')
+                .forEach(b => b.classList.remove('active'));
+
+            this.classList.add('active');
+
+            tipo = this.dataset.type;
+
+            visitaBox.style.display = tipo === 'visita' ? 'block' : 'none';
+            mensagemBox.style.display = tipo === 'mensagem' ? 'block' : 'none';
+        });
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | GERAR DATAS
+    |--------------------------------------------------------------------------
+    */
+    for (let i = 0; i < 15; i++) {
+        let d = new Date();
+        d.setDate(d.getDate() + i);
+
+        let el = document.createElement('div');
+        el.classList.add('date-item');
+
+        el.innerText = d.toLocaleDateString('pt-BR', {
+            day: '2-digit',
+            month: '2-digit'
+        });
+
+        el.dataset.date = d.toISOString().split('T')[0];
+
+        el.addEventListener('click', function () {
+            document.querySelectorAll('.date-item')
+                .forEach(e => e.classList.remove('active'));
+
+            this.classList.add('active');
+            dataSelecionada = this.dataset.date;
+        });
+
+        dateList.appendChild(el);
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | HORÁRIOS
+    |--------------------------------------------------------------------------
+    */
+    const horarios = [
+        '08:00','09:00','10:00','11:00',
+        '14:00','15:00','16:00','17:00'
+    ];
+
+    horarios.forEach(h => {
+        let el = document.createElement('div');
+        el.classList.add('time-item');
+        el.innerText = h;
+
+        el.addEventListener('click', function () {
+            document.querySelectorAll('.time-item')
+                .forEach(e => e.classList.remove('active'));
+
+            this.classList.add('active');
+            horaSelecionada = h;
+        });
+
+        timeList.appendChild(el);
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | TIPO DE VISITA
+    |--------------------------------------------------------------------------
+    */
+    document.querySelectorAll('.visit-type').forEach(btn => {
+        btn.addEventListener('click', function () {
+
+            document.querySelectorAll('.visit-type')
+                .forEach(b => b.classList.remove('active'));
+
+            this.classList.add('active');
+
+            modalidade = this.dataset.type;
+        });
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | ENVIO
+    |--------------------------------------------------------------------------
+    */
+    btnEnviar.addEventListener('click', async function () {
+
+        if (enviando) return;
+
+        /*
+        |--------------------------------------------------------------------------
+        | VALIDAÇÕES FRONT
+        |--------------------------------------------------------------------------
+        */
+        if (tipo === 'visita') {
+            if (!dataSelecionada) {
+                alert('Selecione uma data.');
+                return;
+            }
+
+            if (!horaSelecionada) {
+                alert('Selecione um horário.');
+                return;
+            }
+        }
+
+        let mensagem = document.getElementById('mensagem')?.value ?? '';
+
+        if (tipo === 'mensagem' && mensagem.trim() === '') {
+            alert('Digite sua mensagem.');
+            return;
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | PAYLOAD
+        |--------------------------------------------------------------------------
+        */
+        let payload = {
+            imovel_id: imovelId,
+            tipo: tipo,
+            modalidade: modalidade,
+            mensagem: mensagem
+        };
+
+        if (tipo === 'visita') {
+            payload.data = dataSelecionada;
+            payload.hora = horaSelecionada;
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | LOADING BUTTON
+        |--------------------------------------------------------------------------
+        */
+        enviando = true;
+        btnEnviar.disabled = true;
+        btnEnviar.innerText = 'Enviando...';
+
+        try {
+            const response = await fetch('/agendamentos', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const res = await response.json();
+
+            /*
+            |--------------------------------------------------------------------------
+            | RESPOSTAS
+            |--------------------------------------------------------------------------
+            */
+            if (res.status === 'not_authenticated') {
+                new bootstrap.Modal(
+                    document.getElementById('authModal')
+                ).show();
+                return;
+            }
+
+            if (res.status === 'conflict') {
+                alert(res.message || 'Horário já ocupado!');
+                return;
+            }
+
+            if (res.status === 'error') {
+                alert(res.message || 'Erro ao processar.');
+                return;
+            }
+
+            if (res.status === 'success') {
+                alert(res.message || 'Enviado com sucesso!');
+                location.reload();
+                return;
+            }
+
+            alert('Erro inesperado.');
+
+        } catch (error) {
+            console.error(error);
+            alert('Erro de conexão com o servidor.');
+        } finally {
+            enviando = false;
+            btnEnviar.disabled = false;
+            btnEnviar.innerText = 'Enviar';
+        }
+    });
+});
+</script>
+
+<script>
+// Bootstrap 5 validação de formulário
+(() => {
+  'use strict'
+  const forms = document.querySelectorAll('.needs-validation')
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault()
+        event.stopPropagation()
+      } else {
+        event.preventDefault()
+        alert('Mensagem enviada com sucesso!')
+        form.reset()
+      }
+      form.classList.add('was-validated')
+    }, false)
+  })
+})()
+</script>
+
+
+<script>
+let mapaGlobal;
+let markersImovel = [];
+let markersCategorias = [];
+let placesService;
+let isLoading = false;
+let mapaInicializado = false;
+
+const latImovel = -14.23500400;
+const lngImovel = -51.92528000;
+
+function initMapaGoogle() {
+    if (mapaInicializado) return;
+    mapaInicializado = true;
+
+    const opcoesMapa = {
+        center: { lat: latImovel, lng: lngImovel },
+        zoom: 17,
+        mapTypeId: google.maps.MapTypeId.ROADMAP,
+        zoomControl: true,
+        mapTypeControl: false,
+        streetViewControl: false,
+        fullscreenControl: true
+    };
+
+    mapaGlobal = new google.maps.Map(document.getElementById('canvas-mapa'), opcoesMapa);
+    placesService = new google.maps.places.PlacesService(mapaGlobal);
+
+    const markerImovel = new google.maps.Marker({
+        position: { lat: latImovel, lng: lngImovel },
+        map: mapaGlobal,
+        title: 'Apartamento Alto Padrão Com 2 Dormitórios á Venda',
+        icon: {
+            url: 'https://maps.google.com/mapfiles/ms/icons/green-dot.png',
+            scaledSize: new google.maps.Size(32, 32)
+        }
+    });
+    markersImovel.push(markerImovel);
+
+    const infoWindowImovel = new google.maps.InfoWindow({
+        content: `<strong>Apartamento Alto Padrão Com 2 Dormitórios á Venda</strong>`
+    });
+    markerImovel.addListener('click', () => infoWindowImovel.open(mapaGlobal, markerImovel));
+
+    inicializarControlesDeCategorias();
+    setTimeout(() => {
+        const btnEmpresas = document.querySelector('[data-categoria="empresas"]');
+        if (btnEmpresas) {
+            btnEmpresas.classList.add('active');
+            toggleCategoria('empresas');
+        }
+    }, 300);
+}
+
+function inicializarControlesDeCategorias() {
+    document.querySelectorAll('.botao-navegacao-categoria').forEach(botao => {
+        botao.addEventListener('click', function() {
+            const categoria = this.dataset.categoria;
+            toggleCategoria(categoria);
+        });
+    });
+}
+
+function toggleCategoria(categoriaKey) {
+    if (isLoading) return;
+
+    markersCategorias.forEach(marker => marker.setMap(null));
+    markersCategorias = [];
+
+    document.querySelectorAll('.botao-navegacao-categoria').forEach(b => b.classList.remove('active'));
+    const btn = document.querySelector(`[data-categoria="${categoriaKey}"]`);
+    if (btn) btn.classList.add('active');
+
+    isLoading = true;
+    carregarPOIsParaCategoria(categoriaKey);
+}
+
+function carregarPOIsParaCategoria(categoriaKey, retryCount = 0) {
+    const tagMap = {
+        empresas: { type: 'establishment', keyword: 'business|store|shop|office', iconUrl: 'https://maps.google.com/mapfiles/ms/icons/blue-dot.png' },
+        atracoes_turisticas: { type: 'tourist_attraction', iconUrl: 'https://maps.google.com/mapfiles/ms/icons/yellow-dot.png' },
+        edificios_publicos: { type: 'city_hall', keyword: 'government|courthouse', iconUrl: 'https://maps.google.com/mapfiles/ms/icons/purple-dot.png' },
+        servicos_medicos: { type: 'hospital', keyword: 'hospital|clinic|pharmacy|doctor', iconUrl: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png' },
+        parques: { type: 'park', iconUrl: 'https://maps.google.com/mapfiles/ms/icons/green-dot.png' },
+        locais_religiosos: { type: 'place_of_worship', iconUrl: 'https://maps.google.com/mapfiles/ms/icons/orange-dot.png' },
+        escolas: { type: 'school', keyword: 'school|kindergarten|college|university', iconUrl: 'https://maps.google.com/mapfiles/ms/icons/pink-dot.png' },
+        complexos_esportivos: { type: 'stadium', keyword: 'stadium|sports|train station|subway', iconUrl: 'https://maps.google.com/mapfiles/ms/icons/lightblue-dot.png' }
+    };
+
+    const request = {
+        location: { lat: latImovel, lng: lngImovel },
+        radius: 5000,
+        ...tagMap[categoriaKey]
+    };
+
+    let loading = document.querySelector('.loading-poi');
+    if (!loading) {
+        loading = document.createElement('div');
+        loading.className = 'loading-poi';
+        loading.innerHTML = 'Carregando pontos de interesse...';
+        document.getElementById('canvas-mapa').appendChild(loading);
+    }
+
+    placesService.nearbySearch(request, (results, status) => {
+        loading.remove();
+        isLoading = false;
+
+        if (status === google.maps.places.PlacesServiceStatus.OK && results) {
+            results.forEach(place => {
+                const marker = new google.maps.Marker({
+                    position: place.geometry.location,
+                    map: mapaGlobal,
+                    title: place.name,
+                    icon: {
+                        url: tagMap[categoriaKey].iconUrl || 'https://maps.google.com/mapfiles/ms/icons/blue-dot.png',
+                        scaledSize: new google.maps.Size(32, 32)
+                    },
+                    animation: google.maps.Animation.DROP
+                });
+                markersCategorias.push(marker);
+
+                const infoWindow = new google.maps.InfoWindow({
+                    content: `<strong>${place.name}</strong><br>${place.vicinity || ''}`
+                });
+                marker.addListener('click', () => infoWindow.open(mapaGlobal, marker));
+            });
+
+            console.log(`Carregados ${results.length} POIs para ${categoriaKey}`);
+
+            if (results.length > 0) {
+                const bounds = new google.maps.LatLngBounds();
+                results.forEach(place => bounds.extend(place.geometry.location));
+                bounds.extend({ lat: latImovel, lng: lngImovel });
+                mapaGlobal.fitBounds(bounds, { padding: 20 });
+            } else {
+                mostrarMensagem(`Nenhum resultado para "${categoriaKey.replace(/_/g, ' ')}" nesta área.`);
+            }
+        } else {
+            console.error('Erro Places API:', status);
+            if (retryCount < 1 && status === 'REQUEST_DENIED') {
+                setTimeout(() => carregarPOIsParaCategoria(categoriaKey, retryCount + 1), 2000);
+                return;
+            }
+            mostrarMensagem(`Erro ao carregar "${categoriaKey.replace(/_/g, ' ')}": ${status}.`);
+        }
+    });
+}
+
+function mostrarMensagem(texto) {
+    const msg = document.createElement('div');
+    msg.className = 'msg-poi';
+    msg.textContent = texto;
+    document.getElementById('canvas-mapa').appendChild(msg);
+    setTimeout(() => msg.remove(), 4000);
+}
+
+// Controle do borrão e inicialização do mapa no clique
+document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("hidden-borrar-mapa");
+    const borrarMapa = document.getElementById("borrar-mapa");
+    const categoriasNav = document.getElementById("categorias-nav-mapa");
+    if (btn && borrarMapa && categoriasNav) {
+        btn.addEventListener("click", () => {
+            // Remove borrão e mostra categorias
+            borrarMapa.style.display = "none";
+            categoriasNav.style.display = "block";
+            // Carrega API do Google Maps dinamicamente
+            if (!mapaInicializado) {
+                const script = document.createElement('script');
+                script.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyBwePfyCzkWoKkIhpG5oT1YliVweOohHtI&libraries=places&callback=initMapaGoogle';
+                script.async = true;
+                document.head.appendChild(script);
+            }
+        });
+    }
+});
+</script>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const btnMapa = document.getElementById('show-mapa');
+    if (btnMapa) {
+        btnMapa.addEventListener('click', function() {
+            document.querySelector('.secao-imovel-mapa').scrollIntoView({ behavior: 'smooth' });
+            if (document.getElementById('mapa-borrado')) {
+                document.getElementById('revelar-mapa').click();
+            }
+        });
+    }
+});
+</script>
+
+
+<script>
+        const images = [
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18d5a30ec.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18da1a722.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18da9f1f4.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18db2da59.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18dbb7c12.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18dc49d3a.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18dcd7bfa.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18dd76c7b.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18de1354a.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18de950d4.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18df2cb2d.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18dfb9c11.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e047fca.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e0d46af.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e163510.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e1e2bd5.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e26f1ae.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e2ee27e.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e37c6ef.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e40aef7.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e48c37d.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e521a41.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e5a77ba.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e633cf5.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e6b5f7d.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e7484c5.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e7ca4c3.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e852d9d.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e8d4d49.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e96da84.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18e9efb0d.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18ea7c31b.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18eb08ab9.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18eb8d042.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18ec22c2b.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18eca95a4.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18ed3b9c6.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18edc37b9.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18ee57aed.webp",
+                            "http://minhaimobiliaria.app.br/storage/imoveis/68ed18eee4895.webp",
+                    ];
+
+        const popup = document.getElementById('popupGallery');
+        const popupGrid = document.getElementById('popupImages');
+        const zoomModal = document.getElementById('zoomModal');
+        const zoomImage = document.getElementById('zoomImage');
+
+        let currentIndex = 0;
+
+        // Escutar cliques nas imagens da nova galeria
+        document.querySelectorAll('.image-grid .image-property').forEach(img => {
+            img.addEventListener('click', () => {
+                popup.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                loadGallery();
+            });
+        });
+
+        // Listeners para botões de galeria (Fotos e Ver mais fotos)
+        document.querySelectorAll('.show-gallery').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                popup.style.display = 'flex';
+                loadGallery();
+            });
+        });
+
+        document.getElementById('closePopup').onclick = () => { popup.style.display = 'none'; document.body.style.overflow = 'auto'; };
+
+        function loadGallery() {
+            popupGrid.innerHTML = "";
+            images.forEach((src, i) => {
+                const img = document.createElement('img');
+                img.src = src;
+                img.addEventListener('click', () => openZoom(i));
+                popupGrid.appendChild(img);
+            });
+        }
+
+        function openZoom(index) {
+            currentIndex = index;
+            zoomImage.src = images[index];
+            zoomModal.style.display = 'flex';
+        }
+
+        document.getElementById('closeZoom').onclick = () => zoomModal.style.display = 'none';
+        document.getElementById('nextImg').onclick = () => navigateZoom(1);
+        document.getElementById('prevImg').onclick = () => navigateZoom(-1);
+
+        function navigateZoom(direction) {
+            currentIndex = (currentIndex + direction + images.length) % images.length;
+            zoomImage.src = images[currentIndex];
+        }
+
+        // Abrir modal de contato via Bootstrap para todos os botões com classe contactBtn
+        document.querySelectorAll('.contactBtn').forEach(btn => {
+            btn.onclick = () => {
+                const contactModal = new bootstrap.Modal(document.getElementById('contactModal'));
+                contactModal.show();
+            };
+        });
+
+        // Scripts para o modal de compartilhamento
+        const copyLinkBtn = document.getElementById('copy-link');
+        const copiedMsg = document.getElementById('copied-link');
+
+        if (copyLinkBtn && copiedMsg) {
+            copyLinkBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    copiedMsg.style.display = 'block';
+                    setTimeout(() => {
+                        copiedMsg.style.display = 'none';
+                    }, 2000);
+                }).catch(() => {
+                    // Fallback se clipboard falhar
+                    const textArea = document.createElement('textarea');
+                    textArea.value = window.location.href;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    copiedMsg.style.display = 'block';
+                    setTimeout(() => {
+                        copiedMsg.style.display = 'none';
+                    }, 2000);
+                });
+            });
+        }
+
+        // Alternar entre vídeo e imagens
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnVideo = document.getElementById('show-vitrine-video');
+            const btnImagens = document.getElementById('show-vitrine-imagens');
+            const imagens = document.getElementById('gallery-multimedia');
+            const video = document.getElementById('vitrine-video');
+            const buttomAction = document.getElementById('hidden-btn-container');
+
+            if (btnVideo && video && imagens) {
+                btnVideo.addEventListener('click', function() {
+                  buttomAction.style.display = 'none';
+                    imagens.style.display = 'none';
+                    video.style.display = 'block';
+                });
+            }
+
+            if (btnImagens && video && imagens) {
+                btnImagens.addEventListener('click', function() {
+                  buttomAction.style.display = 'block';
+                    video.style.display = 'none';
+                    imagens.style.display = 'flex';
+                });
+            }
+        });
+
+        // Botões fora do popup para vídeo e mapa
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnVideoOut = document.getElementById('show-video-out-popup');
+            const btnMapaOut = document.getElementById('show-mapa-out-popup');
+            const popup = document.getElementById('popupGallery');
+            const imagens = document.getElementById('gallery-multimedia');
+            const video = document.getElementById('vitrine-video');
+            const localizacao = document.getElementById('localizacao-imovel');
+
+            if (btnVideoOut && video && imagens && popup) {
+                btnVideoOut.addEventListener('click', function() {
+                    popup.style.display = 'none';
+                    imagens.style.display = 'none';
+                    video.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                    document.body.style.overflow = 'auto';
+                });
+            }
+
+            if (btnMapaOut && localizacao && popup) {
+                btnMapaOut.addEventListener('click', function() {
+                    popup.style.display = 'none';
+                    localizacao.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.body.style.overflow = 'auto';
+                });
+            }
+        });
+
+        // Botão de mapa
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnMapa = document.getElementById('show-mapa');
+            const localizacao = document.getElementById('localizacao-imovel');
+
+            if (btnMapa && localizacao) {
+                btnMapa.addEventListener('click', function() {
+                    localizacao.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            }
+        });
+
+        // Botão de mapa fora do vídeo
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnMapa = document.getElementById('show-mapa-out-video');
+            const localizacao = document.getElementById('localizacao-imovel');
+
+            if (btnMapa && localizacao) {
+                btnMapa.addEventListener('click', function() {
+                    localizacao.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            }
+        });
+
+        // Botão de mapa com categorias
+        document.addEventListener("DOMContentLoaded", () => {
+            const btn = document.getElementById("hidden-borrar-mapa");
+            const borrarMapa = document.getElementById("borrar-mapa");
+            const categoriasNav = document.getElementById("categorias-nav-mapa");
+
+            if (btn && borrarMapa && categoriasNav) {
+                btn.addEventListener("click", () => {
+                    borrarMapa.style.display = "none";
+                    categoriasNav.style.display = "block";
+                });
+            }
+        });
+    </script>
+
+    </div></div></main>
+
+     <!-- Footer -->
+    <footer class="bg-dark text-white">
+      <div class="container pt-5">
+        <div class="row">
+          <div class="col-md-4">
+            
+            <h3 class="h4 text-white">Institucional</h3>
+            <ul class="list-unstyled">
+                                    <li><a class="text-decoration-none text-white" href="http://minhaimobiliaria.app.br/p/quem-somos">Quem somos</a></li>
+                                    <li><a class="text-decoration-none text-white" href="http://minhaimobiliaria.app.br/p/politica-de-privacidade">Política de privacidade</a></li>
+                                    <li><a class="text-decoration-none text-white" href="http://minhaimobiliaria.app.br/p/contato">Contato</a></li>
+                            </ul>
+          </div>
+          <div class="col-md-4"></div>
+          <div class="col-md-4 text-center text-md-end">
+            <h3 class="h4 text-white">Redes sociais</h3>
+              
+              <div class="d-flex justify-content-center justify-content-md-end align-items-center gap-3">
+                                                                  <a href="https://www.facebook.com/flaviorique.br" target="_blank" rel="noopener noreferrer" class="text-white fs-5 social-link">
+                              <i class="bi bi-facebook"></i>
+                          </a>
+                                                                                        <a href="https://www.facebook.com/flaviorique.br" target="_blank" rel="noopener noreferrer" class="text-white fs-5 social-link">
+                              <i class="bi bi-instagram"></i>
+                          </a>
+                                                                                        <a href="https://www.facebook.com/flaviorique.br" target="_blank" rel="noopener noreferrer" class="text-white fs-5 social-link">
+                              <i class="bi bi-linkedin"></i>
+                          </a>
+                                                                                        <a href="https://www.facebook.com/flaviorique.br" target="_blank" rel="noopener noreferrer" class="text-white fs-5 social-link">
+                              <i class="bi bi-youtube"></i>
+                          </a>
+                                                                                        <a href="https://www.facebook.com/flaviorique.br" target="_blank" rel="noopener noreferrer" class="text-white fs-5 social-link">
+                              <i class="bi bi-tiktok"></i>
+                          </a>
+                                                      </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container pt-4 pb-3">
+        <div class="row text-center">
+          <p class="mb-0">© 2026 Minha Imobiliária - Todos os direitos reservados. Feito com 💚 por Flávio Rique</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="imovel2_files/bootstrap.bundle.min_2RYS.js"></script>
+ <script>
+document.addEventListener("scroll", function() {
+  const navbar = document.getElementById("mainNavbar");
+  if (window.scrollY > 50) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
+});
+</script>
+
+
+
+</body></html>

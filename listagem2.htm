@@ -1,0 +1,1777 @@
+<!--form id="logout-form" action="http://minhaimobiliaria.app.br/logout" method="POST">
+            <input type="hidden" name="_token" value="xP6F7Kz7a7exEVRbrebLZOYpaHsPAlv2KdTb6i1j" autocomplete="off">            <button type="submit" class="btn btn-link nav-link">Sair</button>
+        </form-->
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="xP6F7Kz7a7exEVRbrebLZOYpaHsPAlv2KdTb6i1j">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Imobiliária - Resultados da busca</title>
+    <link href="listagem2_files/bootstrap.min_-BWS.css" rel="stylesheet">
+    <link rel="stylesheet" href="listagem2_files/bootstrap-icons_-BWS.css">
+    <link href="listagem2_files/css2_-BWS.css" rel="stylesheet">
+    <style>
+      body, html, div, label, form, input, textarea, select, h1, h2, h3, h4, h5, h6, span, b, i, small, em, ul, li, a, p {
+
+  font-family: "Roboto", "Helvetica Neue", "Inter", "Arial", "Open Sans", "Segoe UI", sans-serif;
+}
+
+html, body {
+  color: #484848;
+}
+.fw-semibold {
+  font-weight: 500 !important;
+}
+.h1, .h2, .h3, .h4, .h5, .h6,
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: #484848;
+  }
+  p {
+  margin-bottom: 1rem;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fff;
+}
+.hero .lead {
+  font-size: 1.5rem;
+  font-weight: normal;
+  line-height: 1.4;
+  color: #fff
+}
+a {
+  color: #8d014c;
+  text-decoration: underline;
+}
+a:hover {
+  color: #640034;
+}
+.nav {
+  --bs-nav-link-padding-x: 1rem;
+  --bs-nav-link-padding-y: 0.5rem;
+  --bs-nav-link-font-weight: ;
+  --bs-nav-link-color: #8d014c;
+  --bs-nav-link-hover-color: #8d014c;
+  --bs-nav-link-disabled-color: var(--bs-secondary-color);
+  list-style: none;
+}
+.btn-success {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #8d014c;
+  --bs-btn-border-color: #8d014c;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #640034;
+  --bs-btn-hover-border-color: #640034;
+  --bs-btn-focus-shadow-rgb: 60,153,110;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #640034;
+  --bs-btn-active-border-color: #640034;
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #640034;
+  --bs-btn-disabled-border-color: #640034;
+}
+.btn-outline-success {
+  --bs-btn-color: #8d014c;
+  --bs-btn-border-color: #8d014c;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #640034;
+  --bs-btn-hover-border-color: #640034;
+  --bs-btn-focus-shadow-rgb: 25,135,84;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #640034;
+  --bs-btn-active-border-color: #640034;
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: #640034;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #640034;
+  --bs-gradient: none;
+}
+
+.active > .page-link, .page-link.active {
+  z-index: 3;
+  color: #fff;
+  background-color: #8d014c;
+  border-color: #8d014c;
+}
+.page-link {
+  color: #8d014c;
+}
+.page-link:hover {
+  color: #640034;
+}
+.text-success {
+  --bs-text-opacity: 1;
+  color: #8d014c !important;
+}
+.active > .page-link, .page-link.active :hover {
+  color: #fff !important;
+}
+
+        /* Navbar transparente inicial */
+#mainNavbar {
+  transition: background-color 0.3s ease;
+  background-color: transparent;
+}
+.bg-dark, #searchForm {
+  --bs-bg-opacity: 1;
+  background-color: #1a1a1a !important;
+}
+/* Quando rolar a página */
+#mainNavbar.scrolled {
+  background-color:#fff !important;
+}
+
+.hero.section-hero {
+    display: flex;
+  align-items: center;
+  position:relative;
+}
+.section-hero.hero .container {
+  margin-top: 100px;
+  z-index: 999;
+}
+.section-hero.hero::before {
+  content: "";
+  display: block;
+  width: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.8);
+  background: -moz-linear-gradient(top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(0,0,0,0.8)), color-stop(100%, rgba(0,0,0,0)));
+  background: -webkit-linear-gradient(top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  background: -o-linear-gradient(top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  background: -ms-linear-gradient(top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#6e7191', endColorstr='#6e7191', GradientType=0 );
+  z-index: 3;
+}
+.header-white.site-header a {
+  transition: color .15s ease-in-out;
+}
+.iconmenu.mobile-menu {
+  margin-left: 30px;
+}
+.iconmenu-menu--inner {
+  display: flex;
+  align-items: center;
+}
+a.nav-link.nav-item--entrar {
+  background: #198754;
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 17px;
+}
+.navbar-nav.line-nav li a {
+  color: #3d3d3d;
+}
+.iconmenu i {
+  color: #3d3d3d;
+}
+.nav-link.user-cicle i {
+  font-size: 35px;
+  display: block;
+  width: auto;
+  line-height: 35px;
+  color: #8d014c;
+}
+.navbar .bi.bi-filter-right {
+  margin-right: -5px;
+}
+.iconmenu i {
+  font-size: 50px;
+  margin-left: 20px;
+  display: block;
+  line-height: 50px;
+}
+@media (min-width: 576px) {
+  .navbar-expand-sm .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto;
+  }
+}
+.nav-item.item-vendas span {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+.item-vendas {
+  text-align: left;
+  margin-left: 20px;
+}
+
+.btn-outline-warning {
+  --bs-btn-color: #8a733d;
+  --bs-btn-border-color: #8a733d;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #8a733d;
+  --bs-btn-hover-border-color: #8a733d;
+  --bs-btn-focus-shadow-rgb: 255,193,7;
+  --bs-btn-active-color: #000;
+  --bs-btn-active-bg: #8a733d;
+  --bs-btn-active-border-color: #8a733d;
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: #8a733d;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #8a733d;
+  --bs-gradient: none;
+}
+.h-rem-6 {
+  /*height:6rem;*/
+}
+nav.bg-dark {
+  --bs-bg-opacity: 1;
+  background-color: #fff !important;
+  box-shadow: 0px 2px 10px 0px rgba(0, 0, 0, 0.1);
+}
+.hero {
+  background-size: cover;
+  background-position: center top;
+  min-height: calc(100vh - 4rem);
+}
+.hero {
+  background-color: #aeaeaf;
+  transition-delay: 2s, 4ms;
+}
+
+form .form-select, form .form-control {
+	padding: 0.8rem 1rem;
+}
+#formCodigo {
+  display: none;
+}
+
+.shadow-sm {
+  box-shadow: -1px -1px 15px -1px rgba(0,0,0,0.24) !important;
+}
+
+.pr-60 {
+  padding-right: 60px;
+}
+
+.pl-60 {
+  padding-left: 60px;
+}
+
+.pr-30 {
+  padding-right: 30px;
+}
+
+.pl-30 {
+  padding-left: 30px;
+}
+
+.container.mxw-1500 {
+  max-width: 1500px;
+}
+
+.card-with-buttons.border.h-100.rounded:hover {
+  border-color: #198754 !important;
+}
+.card-with-buttons.border.h-100.rounded {
+  overflow: hidden;
+  background-color: #f9f9f9;
+}
+
+.bootstrap-pagination .small.text-muted {
+  display: none !important;
+}
+
+.row-rounded {
+  border-radius:1rem;
+  overflow:hidden;
+}
+.form-label {
+  margin-bottom: .5rem;
+  font-weight: 500;
+}
+ .bg-gray {
+    background-color:#fff;
+    color:#515457;
+ }
+ .breadcrumb {
+  font-size: 14px;
+}
+
+.h2, h2 {
+    font-size: 1.4rem;
+    line-height: 100%;
+  }
+  .h5, h5 {
+    font-size: 0.8rem;
+  }
+  .h3, h3 {
+    font-size: 1.4rem;
+  }
+    .h4, h4 {
+    font-size: 1.4rem;
+  }
+  .span-venda-valor, .span-locar-valor {
+    font-size: 0.8rem;
+  }
+  .small.span-locar-label, .small.span-venda-label {
+    font-size: 0.7rem;
+  }
+.small, small {
+  font-size: .8em;
+}
+
+  .h2, h2 {
+    font-size: 1.65rem;
+    line-height: 100%;
+  }
+  .h3, h3 {
+    font-size: 1.55rem;
+  }
+    .h4, h4 {
+    font-size: 1.4rem;
+  }
+  .h5, h5 {
+    font-size: 0.99rem;
+  }
+  .span-venda-valor, .span-locar-valor {
+    font-size: 0.95rem;
+  }
+  .small.span-locar-label, .small.span-venda-label {
+    font-size: 0.7rem;
+  }
+
+
+@media (min-width: 1400px) {
+  .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+    max-width: 1170px;
+  }
+}
+
+.min-height {min-height:768px}
+
+@media (min-width: 1200px) {
+  .header-title{
+    margin-bottom:0px;
+  }
+}
+    </style>
+
+</head>
+<body style="">
+
+    <!-- Navbar -->
+            <nav class="navbar navbar-expand-md navbar-dark bg-dark h-rem-6">
+          <div class="container">
+    
+            <a class="navbar-brand" href="http://minhaimobiliaria.app.br/"><img src="listagem2_files/F3v1DPICocF70Tz3Aak0vfhMVAZCTzHZJBEWJjvh_-BWS.png" alt="Logo" height="39px"></a>
+            <div class="collapse navbar-collapse" id="navbarsExample03">
+              <ul class="navbar-nav line-nav ms-auto mb-2 mb-sm-0">
+                <li class="nav-item ms-3">
+                <a class="nav-link p-0 d-flex flex-column" href="#">
+                  <span>Escritorio:</span>
+                  <span>35 99266-7865</span>
+                </a>
+                </li>
+                <li class="nav-item ms-3">
+                <a class="nav-link p-0 d-flex flex-column" href="#">
+                  <span>Whatsapp:</span>
+                  <span>35 99266-7865</span>
+                </a>
+                </li>
+              </ul>
+				    </div>
+            <div class="iconmenu mobile-menu">
+                <div class="iconmenu-menu--inner">
+
+
+                    <!-- Botão para abrir o popup -->
+                                            <a href="" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#authModal">
+                            Entrar
+                        </a>
+                    
+
+
+                    <a href="" style="font-size:42px" data-bs-toggle="modal" class="btn btn-outline--success border-0 p-0" data-bs-target="#staticBackdrop"><i class="bi bi-filter-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+
+                    <!--a href="" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#staticBackdropLogin">Entrar</a-->
+    	<!-- Modal  modal-fullscreen -->
+	<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+	  <div class="modal-dialog">
+		<div class="modal-content">
+		  <div class="modal-header">MENU
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+		  </div>
+		  <div class="modal-body">
+
+            <section class="py-5">
+            <ul class="navbar-nav ms-auto text-center">
+                                            <li class="nav-item"><a href="http://minhaimobiliaria.app.br/" class="nav-link">Home</a></li>
+                                            <li class="nav-item"><a href="http://minhaimobiliaria.app.br/p/quem-somos" class="nav-link">Quem somos</a></li>
+                                            <li class="nav-item"><a href="http://minhaimobiliaria.app.br/p/contato" class="nav-link">Contato</a></li>
+                                    </ul>
+            </section>
+                <section class="py-5">
+                <div class="container text-center">
+                    <h2>Fale Conosco</h2>
+
+                                            <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C+gostaria+de+mais+informa%C3%A7%C3%B5es%21" class="btn btn-success whatsapp-float" target="_blank">
+                        <i class="bi bi-whatsapp"></i> Fale conosco
+                        </a>
+                                        <br><br>
+                    <p>WhatsApp: 5511999999999</p>
+                    <p>Email: contato@minhaimobiliaria.com.br</p>
+                </div>
+            </section>
+
+		  </div>
+		</div>
+	  </div>
+	</div>
+
+
+<div class="modal fade" id="authModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="authModalLabel">Entrar</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Formulário de Login -->
+                <div id="loginForm" class="auth-form">
+                    <form id="loginFormSubmit" action="http://minhaimobiliaria.app.br/leads/login" method="POST">
+                        <input type="hidden" name="_token" value="xP6F7Kz7a7exEVRbrebLZOYpaHsPAlv2KdTb6i1j" autocomplete="off">                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">E-mail</label>
+                            <input type="email" class="form-control " id="loginEmail" name="email" required="">
+                                                    </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Senha</label>
+                            <input type="password" class="form-control " id="loginPassword" name="password" required="">
+                                                    </div>
+                        <button type="submit" class="btn btn-success w-100">Entrar</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p>Não tem conta? <a href="#" id="showSignup">Criar conta</a></p>
+                        <hr>
+                        <p>OU</p>
+                        <a href="http://minhaimobiliaria.app.br/leads/google/login" class="btn btn-outline-dark w-100">
+                            <img src="listagem2_files/google-logo_-BWS.png" alt="Google Logo"> Entrar com Google
+                        </a>
+                    </div>
+                </div>
+                <!-- Formulário de Cadastro -->
+                <div id="signupForm" class="auth-form" style="display: none;">
+                    <form id="signupFormSubmit" action="http://minhaimobiliaria.app.br/leads/register" method="POST">
+                        <input type="hidden" name="_token" value="xP6F7Kz7a7exEVRbrebLZOYpaHsPAlv2KdTb6i1j" autocomplete="off">                        <div class="mb-3">
+                            <label for="signupName" class="form-label">Nome</label>
+                            <input type="text" class="form-control " id="signupName" name="name" required="">
+                                                    </div>
+                        <div class="mb-3">
+                            <label for="signupEmail" class="form-label">E-mail</label>
+                            <input type="email" class="form-control " id="signupEmail" name="email" required="">
+                                                    </div>
+                        <div class="mb-3">
+                            <label for="signupPassword" class="form-label">Senha</label>
+                            <input type="password" class="form-control " id="signupPassword" name="password" required="">
+                                                    </div>
+                        <div class="mb-3">
+                            <label for="signupPasswordConfirm" class="form-label">Confirmar Senha</label>
+                            <input type="password" class="form-control " id="signupPasswordConfirm" name="password_confirmation" required="">
+                                                    </div>
+                        <button type="submit" class="btn btn-success w-100">Cadastrar</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p>Já tem conta? <a href="#" id="showLogin">Entrar</a></p>
+                        <hr>
+                        <p>OU</p>
+                        <a href="http://minhaimobiliaria.app.br/leads/google/login" class="btn btn-outline-dark w-100">
+                            <img src="listagem2_files/google-logo_-BWS.png" alt="Google Logo"> Cadastrar com Google
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Alternar entre formulários de login e cadastro
+    document.getElementById('showSignup').addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('signupForm').style.display = 'block';
+        document.getElementById('authModalLabel').textContent = 'Cadastrar';
+    });
+
+    document.getElementById('showLogin').addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('signupForm').style.display = 'none';
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('authModalLabel').textContent = 'Entrar';
+    });
+
+    // Submissão assíncrona para login
+    document.getElementById('loginFormSubmit').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        fetch('http://minhaimobiliaria.app.br/leads/login', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            }
+        }).then(response => response.json()).then(data => {
+            if (data.success) {
+                window.location.href = data.redirect;
+            } else {
+                alert(data.error || 'Erro no login');
+            }
+        }).catch(() => alert('Erro no login'));
+    });
+
+    // Submissão assíncrona para cadastro
+    document.getElementById('signupFormSubmit').addEventListener('submit', (e) => { // Corrigido de 'click' para 'submit'
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        fetch('http://minhaimobiliaria.app.br/leads/register', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            }
+        }).then(response => response.json()).then(data => {
+            if (data.success) {
+                window.location.href = data.redirect;
+            } else {
+                alert(data.error || 'Erro no cadastro');
+            }
+        }).catch(() => alert('Erro no cadastro'));
+    });
+</script>
+
+
+
+
+
+
+<!--div class="modal fade" id="staticBackdropLogin" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLogin" aria-hidden="true">
+	  <div class="modal-dialog">
+		<div class="modal-content">
+		  <div class="modal-header">Login
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+		  </div>
+		  <div class="modal-body">
+
+            <section class="py-5">
+            <form action="http://minhaimobiliaria.app.br/cliente">
+              <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Email</label>
+                <input type="email" class="form-control" id="exampleInputEmail1" value="flavio@teste.com.br" aria-describedby="emailHelp">
+              </div>
+              <div class="mb-3">
+                <label for="exampleInputPassword1" class="form-label">Senha</label>
+                <input type="password" class="form-control" value="exampleInputPassword1" id="exampleInputPassword1">
+              </div>
+              <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                <label class="form-check-label" for="exampleCheck1">Lembrar</label>
+              </div>
+              <button type="submit" class="btn btn-success">Enviar</button>
+            </form>
+            </section>
+
+		  </div>
+		</div>
+	  </div>
+	</div-->
+
+
+    <main>
+        
+<style>
+.offcanvas.offcanvas-end {
+  width: 500px;
+}
+#btnGrid, #btnList {
+  /*padding: 0.5rem 0.8rem;
+  font-size: 1.2rem;*/
+}
+/* GRID padrão */
+#imoveisContainer .imovel-item { transition: all .3s ease; }
+
+/* LISTA: 2 itens por linha, horizontal */
+#imoveisContainer.list-view .imovel-item {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+/* Layout horizontal do card (classe toggled via JS) */
+.card-with-buttons.list-horizontal {
+    display: block; /* o elemento em si continua block; o <a> interna vira flex */
+    align-items: stretch;
+    height: 100%;
+}
+
+/* tornar o anchor horizontal para alinhar imagem e conteúdo lado a lado */
+.card-with-buttons.list-horizontal > a {
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    align-items: stretch;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ajustar a lista/thumbnail para ocupar 40% */
+.card-with-buttons.list-horizontal > a > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: 40%;
+    flex: 0 0 40%;
+    display: block;
+    overflow:hidden;
+}
+.card-with-buttons.list-horizontal > a > ul > li {
+    height: 100%;
+}
+
+/* imagem responsiva no formato lista */
+.card-with-buttons.list-horizontal > a img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: .375rem 0 0 .375rem;
+    display: block;
+}
+
+.card-with-buttons.list-horizontal > a .rounded-top {
+  border-top-right-radius: 0 !important;
+}
+
+/* conteúdo ocupa 60% */
+.card-with-buttons.list-horizontal .card-content {
+    width: 60%;
+    flex: 1 1 60%;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* estilo para o grid (altura fixa das imagens) */
+.card-with-buttons img.img-grid {
+    height:200px;
+    width:100%;
+    object-fit:cover;
+    display:block;
+}
+
+@media (min-width: 768px) {
+.list-horizontal .carousel.slide, .list-horizontal .carousel.slide img {
+  width: 300px !important;
+}
+}
+
+/* ajustes responsivos: em telas pequenas, lista vira coluna única */
+@media (max-width: 767.98px) {
+    #imoveisContainer.list-view .imovel-item {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .card-with-buttons.list-horizontal > a {
+        flex-direction: column;
+    }
+    .card-with-buttons.list-horizontal > a > ul,
+    .card-with-buttons.list-horizontal .card-content {
+        width: 100%;
+        flex: none;
+    }
+    .card-with-buttons.list-horizontal > a img {
+        border-radius: .375rem .375rem 0 0;
+        height: 200px;
+    }
+}
+
+/* Canvas filtro */
+.offcanvas-end {
+    width: 420px;
+}
+
+/* Ajustes visuais */
+.card-with-buttons { overflow: hidden; }
+.breadcrumb { background: transparent; padding: 0; margin-bottom: 0.75rem; }
+
+.card-with-buttons.border.h-100.rounded:hover {
+  border-color: #198754 !important;
+}
+.card-with-buttons.border.h-100.rounded {
+  overflow: hidden;
+  background-color: #f9f9f9;
+}
+</style>
+
+<div class="container my-4">
+    
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+
+
+        <div>
+            
+            
+            <h2 class="mb-3 mb-md-0">
+                4 Imóveis
+                                                            </h2>
+
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="http://minhaimobiliaria.app.br/">Home</a></li>
+                                            <li class="breadcrumb-item"><a href="http://minhaimobiliaria.app.br/imoveis/a-venda">A Venda</a></li>
+                                    </ol>
+            </nav>
+
+        </div>
+        
+        <div class="d-flex gap-2 align-items-center">
+
+            
+            <button class="btn btn-outline-success" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasFiltros" aria-controls="offcanvasFiltros">
+                <i class="bi bi-sliders"></i> Filtros
+            </button>
+
+            
+            <div class="btn-group" role="group" aria-label="Basic checkbox toggle button group">
+                <button type="button" class="btn btn-outline-secondary active" id="btnGrid" aria-pressed="true"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+                <button type="button" class="btn btn-outline-secondary" id="btnList" aria-pressed="false"><i class="bi bi-list-task"></i></button>
+            </div>
+
+            
+            <select class="form-select w-auto btn btn-outline-secondary" id="orderSelect" onchange="location = this.value;">
+                <option value="http://minhaimobiliaria.app.br/imoveis/ordenar?tipo_imovel=todos-tipos&amp;order=recentes" selected="selected">Mais recentes</option>
+                <option value="http://minhaimobiliaria.app.br/imoveis/ordenar?tipo_imovel=todos-tipos&amp;order=maior">Maior valor</option>
+                <option value="http://minhaimobiliaria.app.br/imoveis/ordenar?tipo_imovel=todos-tipos&amp;order=menor">Menor valor</option>
+            </select>
+
+        </div>
+    </div>
+
+    
+    
+    
+    <div class="row g-3" id="imoveisContainer">
+                    <div class="col-md-3 imovel-item">
+                <div class="card-with-buttons border h-100 rounded">
+                    <a href="http://minhaimobiliaria.app.br/imovel/63" target="_blank" class="text-decoration-none text-dark">
+                        <div class="d-flex flex-wrap gap-2 mt-2 ms-2 position-absolute tags-anuncio">
+                                                            <span class="badge bg-secondary">Lançamento</span>
+                                                                                                                                            <span class="badge bg-secondary">AP6011</span>
+                        </div>
+
+                        <!-- Carrossel -->
+                        <div id="carousel-63" class="carousel slide" data-interval="false" data-ride="carousel" data-pause="hover">
+                            <div class="carousel-inner">
+                                                                    <div class="carousel-item active">
+                                        <img src="listagem2_files/68ed20058cf66_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200615b10_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed20067d8a2_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed2006d7185_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed2007349c2_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200785241_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed2007d3360_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200835c3e_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed2008b3baa_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200932286_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200993fd0_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed2009e7fd8_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200a602b2_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200ac1108_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200b402b7_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200be74e2_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200c98bae_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200d3f3de_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200dd4ffd_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200e341a5_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200e85d40_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200ee88ed_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200f695b4_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed200fed041_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed20106ff44_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed201100175_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed2011d72ca_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed20134c73d_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed20148c6f8_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed2014db6ed_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed20153c3fd_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed20159060e_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed20161a96a_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed201669551_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed2016c6ad7_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed201722f12_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed201787b00_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed2017dd713_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed20183082b_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed20187a3b3_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed2018c6f73_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed201921107_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed20196b122_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios Para Alugar" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carousel-63" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Anterior</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carousel-63" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Próximo</span>
+                            </button>
+                        </div>
+
+                        <div class="card-content p-3">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <p class="text-muted small mb-0">Apartamento</p>
+                                                                    <button class="btn btn-light btn-sm border-0" data-button="favorite-AP6011" data-id="AP6011" data-bs-toggle="modal" data-bs-target="#authModal">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                                            </div>
+                            <h5 class="fw-semibold mb-2">Apartamento Alto Padrão Com 2 Dormitórios Para Alugar - Santos</h5>
+                            <ul class="list-inline small text-muted mb-3">
+                                <li class="list-inline-item">44.00 m²</li>
+                                <li class="list-inline-item"> Quartos</li>
+                                <li class="list-inline-item">1 Suítes</li>
+                                <li class="list-inline-item">1 Vagas</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex flex-column">
+                                                                            <p class="fw-bold mb-0 d-flex flex-column">
+                                            <span class="small span-venda-label">Venda</span>
+                                            <span class="span-venda-valor">R$780.000,00</span>
+                                        </p>
+                                                                    </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+                    <div class="col-md-3 imovel-item">
+                <div class="card-with-buttons border h-100 rounded">
+                    <a href="http://minhaimobiliaria.app.br/imovel/64" target="_blank" class="text-decoration-none text-dark">
+                        <div class="d-flex flex-wrap gap-2 mt-2 ms-2 position-absolute tags-anuncio">
+                                                            <span class="badge bg-secondary">Lançamento</span>
+                                                                                                                                            <span class="badge bg-secondary">AP4087</span>
+                        </div>
+
+                        <!-- Carrossel -->
+                        <div id="carousel-64" class="carousel slide" data-interval="false" data-ride="carousel" data-pause="hover">
+                            <div class="carousel-inner">
+                                                                    <div class="carousel-item active">
+                                        <img src="listagem2_files/68ed18d5a30ec_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18da1a722_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18da9f1f4_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18db2da59_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18dbb7c12_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18dc49d3a_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18dcd7bfa_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18dd76c7b_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18de1354a_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18de950d4_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18df2cb2d_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18dfb9c11_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e047fca_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e0d46af_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e163510_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e1e2bd5_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e26f1ae_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e2ee27e_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e37c6ef_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e40aef7_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e48c37d_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e521a41_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e5a77ba_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e633cf5_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e6b5f7d_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e7484c5_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e7ca4c3_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e852d9d_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e8d4d49_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e96da84_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18e9efb0d_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18ea7c31b_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18eb08ab9_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18eb8d042_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18ec22c2b_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18eca95a4_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18ed3b9c6_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18edc37b9_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18ee57aed_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed18eee4895_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Apartamento Alto Padrão Com 2 Dormitórios á Venda" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carousel-64" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Anterior</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carousel-64" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Próximo</span>
+                            </button>
+                        </div>
+
+                        <div class="card-content p-3">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <p class="text-muted small mb-0">Apartamento</p>
+                                                                    <button class="btn btn-light btn-sm border-0" data-button="favorite-AP4087" data-id="AP4087" data-bs-toggle="modal" data-bs-target="#authModal">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                                            </div>
+                            <h5 class="fw-semibold mb-2">Apartamento Alto Padrão Com 2 Dormitórios á Venda - Guarulhos</h5>
+                            <ul class="list-inline small text-muted mb-3">
+                                <li class="list-inline-item">44.00 m²</li>
+                                <li class="list-inline-item"> Quartos</li>
+                                <li class="list-inline-item">1 Suítes</li>
+                                <li class="list-inline-item">1 Vagas</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex flex-column">
+                                                                            <p class="fw-bold mb-0 d-flex flex-column">
+                                            <span class="small span-venda-label">Venda</span>
+                                            <span class="span-venda-valor">R$600.000,00</span>
+                                        </p>
+                                                                    </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+                    <div class="col-md-3 imovel-item">
+                <div class="card-with-buttons border h-100 rounded">
+                    <a href="http://minhaimobiliaria.app.br/imovel/65" target="_blank" class="text-decoration-none text-dark">
+                        <div class="d-flex flex-wrap gap-2 mt-2 ms-2 position-absolute tags-anuncio">
+                                                                                                                                            <span class="badge bg-secondary">CA470</span>
+                        </div>
+
+                        <!-- Carrossel -->
+                        <div id="carousel-65" class="carousel slide" data-interval="false" data-ride="carousel" data-pause="hover">
+                            <div class="carousel-inner">
+                                                                    <div class="carousel-item active">
+                                        <img src="listagem2_files/68ed1b6662e68_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b670ca59_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b67841f9_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6816b68_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6893a0c_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6911828_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6983178_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6a03ba1_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6a79232_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6af01fa_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6b6e3d8_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6be55a0_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6c632ca_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6cd77be_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6d55279_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6dca99c_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6e45d61_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6ebb0ba_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6f3f1d3_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b6fb33a7_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b703769a_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b70a7697_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b712477f_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b7193cdd_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b72142c4_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b7286720_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b7308113_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b737ac5b_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b73eba73_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1b747c8c0_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Sobrados em condomínio Curitiba - Mercês, com 3 quartos." style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carousel-65" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Anterior</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carousel-65" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Próximo</span>
+                            </button>
+                        </div>
+
+                        <div class="card-content p-3">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <p class="text-muted small mb-0">Casa</p>
+                                                                    <button class="btn btn-light btn-sm border-0" data-button="favorite-CA470" data-id="CA470" data-bs-toggle="modal" data-bs-target="#authModal">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                                            </div>
+                            <h5 class="fw-semibold mb-2">Sobrados em condomínio Curitiba - Mercês, com 3 quartos. - Santo André</h5>
+                            <ul class="list-inline small text-muted mb-3">
+                                <li class="list-inline-item">196.00 m²</li>
+                                <li class="list-inline-item"> Quartos</li>
+                                <li class="list-inline-item">3 Suítes</li>
+                                <li class="list-inline-item">2 Vagas</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex flex-column">
+                                                                            <p class="fw-bold mb-0 d-flex flex-column">
+                                            <span class="small span-venda-label">Venda</span>
+                                            <span class="span-venda-valor">R$1.049.000,00</span>
+                                        </p>
+                                                                    </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+                    <div class="col-md-3 imovel-item">
+                <div class="card-with-buttons border h-100 rounded">
+                    <a href="http://minhaimobiliaria.app.br/imovel/66" target="_blank" class="text-decoration-none text-dark">
+                        <div class="d-flex flex-wrap gap-2 mt-2 ms-2 position-absolute tags-anuncio">
+                                                            <span class="badge bg-secondary">Lançamento</span>
+                                                                                                                                            <span class="badge bg-secondary">CA2808</span>
+                        </div>
+
+                        <!-- Carrossel -->
+                        <div id="carousel-66" class="carousel slide" data-interval="false" data-ride="carousel" data-pause="hover">
+                            <div class="carousel-inner">
+                                                                    <div class="carousel-item active">
+                                        <img src="listagem2_files/68ed1d487b354_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d48ec5a7_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d495a889_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d49b17f4_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d4a2a7ab_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d4a80100_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d4ae2b3f_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d4b471aa_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d4ba3e29_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d4c05991_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d4c713cb_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d4cd64e5_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d4d606c0_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d4dcb25f_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d4e2c573_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d4e978ed_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d4eedff3_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d4f5b83d_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d4fc7e19_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d5033d60_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d5088af6_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d50eb51c_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d515b395_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d51bdd88_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d5220bac_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d5285003_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d52e3cd4_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d5358565_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d53afb2a_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d541cfb2_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d547524b_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d54cab60_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d5532bcb_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d55900fa_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d5600d01_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d5654ca3_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d56bbb6a_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d571b99f_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d577fdab_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d57d69f6_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d583c7ab_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d5890181_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d58f3395_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d595f4e5_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d59cb2ad_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                                    <div class="carousel-item ">
+                                        <img src="listagem2_files/68ed1d5a3bb81_-BWS.webp" class="img-fluid img-grid rounded-top" alt="Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo" style="object-fit: cover; width:100%; height:230px;">
+                                    </div>
+                                                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carousel-66" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Anterior</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carousel-66" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Próximo</span>
+                            </button>
+                        </div>
+
+                        <div class="card-content p-3">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <p class="text-muted small mb-0">Casa</p>
+                                                                    <button class="btn btn-light btn-sm border-0" data-button="favorite-CA2808" data-id="CA2808" data-bs-toggle="modal" data-bs-target="#authModal">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                                            </div>
+                            <h5 class="fw-semibold mb-2">Casa com 3 suítes à venda, 210 m² por R$ 1.170.000 -  Santo André - São Paulo - Santo André</h5>
+                            <ul class="list-inline small text-muted mb-3">
+                                <li class="list-inline-item">210.00 m²</li>
+                                <li class="list-inline-item"> Quartos</li>
+                                <li class="list-inline-item">3 Suítes</li>
+                                <li class="list-inline-item">2 Vagas</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex flex-column">
+                                                                            <p class="fw-bold mb-0 d-flex flex-column">
+                                            <span class="small span-venda-label">Venda</span>
+                                            <span class="span-venda-valor">R$1.170.000,00</span>
+                                        </p>
+                                                                    </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            </div>
+
+    
+    </div>
+
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasFiltros" aria-labelledby="offcanvasFiltrosLabel">
+    <div class="offcanvas-header border-bottom">
+        <h5 id="offcanvasFiltrosLabel text-success"><i class="bi bi-sliders"></i> Filtros</h5>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+    </div>
+
+    <div class="offcanvas-body">
+        <form action="http://minhaimobiliaria.app.br/imoveis method=" post"="" id="searchForm">
+    <input type="hidden" name="_token" value="xP6F7Kz7a7exEVRbrebLZOYpaHsPAlv2KdTb6i1j" autocomplete="off">    <div class="mb-3 text-small">
+        <label class="form-label">Pretensão</label>
+        <select class="form-select shadow-none" name="pretensao" id="pretensao">
+            <option value="Venda" selected="selected">Comprar</option>
+            <option value="Locação">Alugar</option>
+                            <option value="Novo">Novo</option>
+                                        <option value="Lançamento">Lançamento</option>
+                                        <option value="Temporada">Temporada</option>
+                    </select>
+    </div>
+
+    <div class="mb-3 text-small">
+        <label class="form-label">Tipo do imóvel</label>
+        <select class="form-select shadow-none bg-gray" name="tipo" id="tipo">
+            <option value="" selected="selected">Tipo do imóvel</option>
+                            <option value="Andar corporativo">Andar corporativo</option>
+                            <option value="Apartamento">Apartamento</option>
+                            <option value="Apartamento Duplex">Apartamento Duplex</option>
+                            <option value="Apartamento Garden">Apartamento Garden</option>
+                            <option value="Apartamento Triplex">Apartamento Triplex</option>
+                            <option value="Área">Área</option>
+                            <option value="Bangalô">Bangalô</option>
+                            <option value="Barracão">Barracão</option>
+                            <option value="Box/Garagem">Box/Garagem</option>
+                            <option value="Casa">Casa</option>
+                            <option value="Chácara">Chácara</option>
+                            <option value="Cobertura">Cobertura</option>
+                            <option value="Conjunto">Conjunto</option>
+                            <option value="Edícula">Edícula</option>
+                            <option value="Fazenda">Fazenda</option>
+                            <option value="Flat">Flat</option>
+                            <option value="Galpão">Galpão</option>
+                            <option value="Haras">Haras</option>
+                            <option value="Hotel">Hotel</option>
+                            <option value="Ilha">Ilha</option>
+                            <option value="Kitnet">Kitnet</option>
+                            <option value="Laje">Laje</option>
+                            <option value="Loft">Loft</option>
+                            <option value="Loja">Loja</option>
+                            <option value="Pavilhão">Pavilhão</option>
+                            <option value="Penthouse">Penthouse</option>
+                            <option value="Ponto">Ponto</option>
+                            <option value="Pousada">Pousada</option>
+                            <option value="Prédio">Prédio</option>
+                            <option value="Rancho">Rancho</option>
+                            <option value="Resort">Resort</option>
+                            <option value="Sala">Sala</option>
+                            <option value="Salão">Salão</option>
+                            <option value="Sítio">Sítio</option>
+                            <option value="Sobrado">Sobrado</option>
+                            <option value="Studio">Studio</option>
+                            <option value="Terreno">Terreno</option>
+                            <option value="Village">Village</option>
+                    </select>
+    </div>
+
+    <div class="mb-3 text-small">
+        <label class="form-label">Digite bairro ou cidade</label>
+        <input type="text" class="form-control shadow-none" id="localizacao" name="localizacao" autocomplete="off" placeholder="Digite o bairro ou cidade">
+        <input type="hidden" name="bairro_id" id="bairro_id">
+        <input type="hidden" name="cidade_id" id="cidade_id">
+        <input type="hidden" name="estado_id" id="estado_id">
+    </div>
+
+    <div class="mb-3 text-small">
+        <label class="form-label">Preço de venda</label>
+        <select class="form-select shadow-none" id="valor_venda" name="valor_venda">
+            <option value="" selected="selected">Preço de venda</option>
+            <option value="~60000">Até 60.000</option>
+            <option value="60000~100000">Até 100.000</option>
+            <option value="100000~200000">Até 200.000</option>
+            <option value="200000~600000">Até 600.000</option>
+            <option value="600000~1000000">Até 1.000.000</option>
+            <option value="1000000~">Acima de 1.000.000</option>
+        </select>
+    </div>
+
+    <div class="mb-3 text-small">
+        <label class="form-label">Preço de locação</label>
+        <select class="form-select shadow-none" id="valor_locacao" name="valor_locacao">
+            <option value="" selected="selected">Preço de locação</option>
+            <option value="~1000">Até 1.000</option>
+            <option value="1000~2000">Até 2.000</option>
+            <option value="2000~5000">Até 5.000</option>
+            <option value="5000~10000">Até 10.000</option>
+            <option value="10000~">Acima de 10.000</option>
+        </select>
+    </div>
+
+    <div class="row g-2">
+        <div class="col text-small">
+            <select class="form-select shadow-none bg-gray" name="dormitorios">
+                <option value="" selected="selected">Quartos</option>
+                <option value="1+">1+</option>
+                <option value="2+">2+</option>
+                <option value="3+">3+</option>
+                <option value="4+">4+</option>
+                <option value="5+">5+</option>
+            </select>
+        </div>
+        <div class="col text-small">
+            <select class="form-select shadow-none bg-gray" name="suites">
+                <option value="" selected="selected">Suítes</option>
+                <option value="1+">1+</option>
+                <option value="2+">2+</option>
+                <option value="3+">3+</option>
+            </select>
+        </div>
+        <div class="col text-small">
+            <select class="form-select shadow-none bg-gray" name="vagas">
+                <option value="" selected="selected">Vagas</option>
+                <option value="1+">1+</option>
+                <option value="2+">2+</option>
+                <option value="3+">3+</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="d-grid mt-4">
+        <button type="submit" class="btn btn-success">Aplicar Filtros</button>
+    </div>
+</form>
+
+<div class="ps-3 pe-3">
+<hr>
+</div>
+
+<form action="http://minhaimobiliaria.app.br/search/codigo" method="GET" class="p-3">
+    <input type="hidden" name="_token" value="xP6F7Kz7a7exEVRbrebLZOYpaHsPAlv2KdTb6i1j" autocomplete="off">
+    <div class="mb-3 text-small">
+        <label class="form-label" for="referencia">Digite o código do imóvel</label>
+        <input type="text" class="form-control shadow-none bg-gray" name="referencia" placeholder="Digite o código do imóvel">
+            </div>
+
+    <div class="d-grid mt-4">
+        <button type="submit" class="btn btn-success">Buscar</button>
+    </div>
+</form>
+
+    </div>
+    
+</div>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const STORAGE_KEY = 'imoveis_view_mode';
+    const btnGrid = document.getElementById('btnGrid');
+    const btnList = document.getElementById('btnList');
+    const container = document.getElementById('imoveisContainer');
+
+    // segurança: se não existir, sai
+    if (!btnGrid || !btnList || !container) return;
+
+    function getItems() {
+        return container.querySelectorAll('.imovel-item');
+    }
+
+    function activateButtons(mode) {
+        if (mode === 'list') {
+            btnList.classList.add('active');
+            btnList.setAttribute('aria-pressed', 'true');
+            btnGrid.classList.remove('active');
+            btnGrid.setAttribute('aria-pressed', 'false');
+        } else {
+            btnGrid.classList.add('active');
+            btnGrid.setAttribute('aria-pressed', 'true');
+            btnList.classList.remove('active');
+            btnList.setAttribute('aria-pressed', 'false');
+        }
+    }
+
+    function applyGridToItems(items) {
+        items.forEach(item => {
+            item.classList.remove('col-md-6');
+            item.classList.add('col-md-3');
+
+            const card = item.querySelector('.card-with-buttons');
+            if (card) card.classList.remove('list-horizontal');
+
+            const img = item.querySelector('img');
+            if (img) {
+                img.classList.add('img-grid');
+                img.style.width = '100%';
+                img.style.height = '230px';
+                img.style.borderRadius = '';
+            }
+        });
+
+        container.classList.remove('list-view');
+    }
+
+    function applyListToItems(items) {
+        items.forEach(item => {
+            item.classList.remove('col-md-3');
+            item.classList.add('col-md-6');
+
+            const card = item.querySelector('.card-with-buttons');
+            if (card) card.classList.add('list-horizontal');
+
+            const img = item.querySelector('img');
+            if (img) {
+                img.classList.remove('img-grid');
+                // remove inline sizing so CSS handles it
+                img.style.width = '';
+                img.style.height = '';
+                img.style.borderRadius = '';
+            }
+        });
+
+        container.classList.add('list-view');
+    }
+
+    /**
+     * mode: 'grid' | 'list'
+     * save: boolean - grava no localStorage (true por padrão)
+     */
+    function setMode(mode, save = true) {
+        const items = getItems();
+        if (mode === 'list') {
+            activateButtons('list');
+            applyListToItems(items);
+        } else {
+            activateButtons('grid');
+            applyGridToItems(items);
+        }
+        if (save) localStorage.setItem(STORAGE_KEY, mode);
+    }
+
+    // eventos de clique
+    btnGrid.addEventListener('click', () => setMode('grid'));
+    btnList.addEventListener('click', () => setMode('list'));
+
+    // aplica modo salvo (se houver) ao carregar a página
+    const savedMode = localStorage.getItem(STORAGE_KEY) || 'grid';
+    setMode(savedMode, false);
+
+    // observa mudanças no container (por exemplo, paginação via AJAX ou substituição dinâmica)
+    const observer = new MutationObserver((mutations) => {
+        // se houver novos filhos, reaplica o modo atual aos novos itens
+        for (const m of mutations) {
+            if (m.type === 'childList' && m.addedNodes.length > 0) {
+                const current = localStorage.getItem(STORAGE_KEY) || 'grid';
+                // re-aplica sem sobrescrever storage
+                setMode(current, false);
+                break;
+            }
+        }
+    });
+
+    observer.observe(container, { childList: true, subtree: false });
+
+    // se quiser permitir que outras partes do app alterem o modo via event dispatch:
+    // document.addEventListener('imoveis:setView', e => setMode(e.detail.mode));
+});
+</script>
+
+
+    </main>
+
+     <!-- Footer -->
+    <footer class="bg-dark text-white">
+      <div class="container pt-5">
+        <div class="row">
+          <div class="col-md-4">
+            
+            <h3 class="h4 text-white">Institucional</h3>
+            <ul class="list-unstyled">
+                                    <li><a class="text-decoration-none text-white" href="http://minhaimobiliaria.app.br/p/quem-somos">Quem somos</a></li>
+                                    <li><a class="text-decoration-none text-white" href="http://minhaimobiliaria.app.br/p/politica-de-privacidade">Política de privacidade</a></li>
+                                    <li><a class="text-decoration-none text-white" href="http://minhaimobiliaria.app.br/p/contato">Contato</a></li>
+                            </ul>
+          </div>
+          <div class="col-md-4"></div>
+          <div class="col-md-4 text-center text-md-end">
+            <h3 class="h4 text-white">Redes sociais</h3>
+              
+              <div class="d-flex justify-content-center justify-content-md-end align-items-center gap-3">
+                                                                  <a href="https://www.facebook.com/flaviorique.br" target="_blank" rel="noopener noreferrer" class="text-white fs-5 social-link">
+                              <i class="bi bi-facebook"></i>
+                          </a>
+                                                                                        <a href="https://www.facebook.com/flaviorique.br" target="_blank" rel="noopener noreferrer" class="text-white fs-5 social-link">
+                              <i class="bi bi-instagram"></i>
+                          </a>
+                                                                                        <a href="https://www.facebook.com/flaviorique.br" target="_blank" rel="noopener noreferrer" class="text-white fs-5 social-link">
+                              <i class="bi bi-linkedin"></i>
+                          </a>
+                                                                                        <a href="https://www.facebook.com/flaviorique.br" target="_blank" rel="noopener noreferrer" class="text-white fs-5 social-link">
+                              <i class="bi bi-youtube"></i>
+                          </a>
+                                                                                        <a href="https://www.facebook.com/flaviorique.br" target="_blank" rel="noopener noreferrer" class="text-white fs-5 social-link">
+                              <i class="bi bi-tiktok"></i>
+                          </a>
+                                                      </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container pt-4 pb-3">
+        <div class="row text-center">
+          <p class="mb-0">© 2026 Minha Imobiliária - Todos os direitos reservados. Feito com 💚 por Flávio Rique</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="listagem2_files/bootstrap.bundle.min_-BWS.js"></script>
+ <script>
+document.addEventListener("scroll", function() {
+  const navbar = document.getElementById("mainNavbar");
+  if (window.scrollY > 50) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
+});
+</script>
+
+
+
+</body></html>
